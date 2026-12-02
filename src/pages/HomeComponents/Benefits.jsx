@@ -1,28 +1,23 @@
 import React from "react";
 import {
-  SirGodsentprofile,
-  amazonlogo,
-  applelogo,
+  godsentLinkedinPhoto,
+  linkedinCoverGodsent,
+  unizikLogo,
   certificatehome,
   collabimagehome,
   discord,
   emojiprofile,
   excel,
   googleanalytics,
-  googlelogo,
   googlesheets,
-  linkedlncover,
-  metalogo,
   microsoft,
-  microsoftlogo,
-  notionlogo,
   rstudio,
   secondlogo,
   slack,
-  unilogo,
   zapier,
 } from "../../assets";
 import { motion } from "framer-motion";
+import { VerifiedUserOutlined } from "@mui/icons-material";
 
 function Benefits() {
   const dot = (
@@ -197,7 +192,7 @@ function Benefits() {
                       src={googleanalytics}
                       alt="Google Analytics logo"
                     />
-                    <span className=" pr-[10px]">Google Analystics</span>
+                    <span className=" pr-[10px]">Google Analytics</span>
                   </p>
                   <p className=" sm:p-[10px] p-[5px] flex items-center justify-center border-[#527455] rounded-full text-[#527455] border-[3px] sm:text-[20px] text-[12px] font-[600] gap-[12px]">
                     <img
@@ -272,24 +267,33 @@ function Benefits() {
               <div className="sm:w-[864px] w-[468px]">
                 <img
                   className=" w-full sm:h-[172px] h-[120px] object-cover"
-                  src={linkedlncover}
+                  src={linkedinCoverGodsent}
                   alt="LinkedIn cover image"
                 />
                 <div className=" flex sm:justify-between relative">
                   <img
                     className=" absolute sm:w-[120px] sm:h-[120px] w-[60px] h-[60px] rounded-full sm:-top-[80px] sm:left-5 -top-[30px] left-5 border-[4px] border-white object-cover"
-                    src={SirGodsentprofile}
-                    alt="Sir Godsent profile image"
+                    src={godsentLinkedinPhoto}
+                    alt="Godsent Ndoma, Founder of Zion Tech Hub"
                   />
                   <section className=" flex  flex-col flex-1 sm:px-[27px] px-[20px] sm:pt-[44px] pt-[24px]">
                     <p className=" sm:text-[24px] text-[16px] font-[600] text-[#1A1A1ACC]">
-                      Ndoma Godsent
+                      Godsent Ndoma{" "}
+                      <VerifiedUserOutlined
+                        sx={{ fontSize: 18, verticalAlign: "middle", color: "#666" }}
+                      />
                     </p>
                     <p className=" sm:text-[18px] text-[14px] font-[300] text-[#1A1A1ACC] sm:pb-[8px] pb-[4px]">
-                      Data analyst
+                      Founder @ Zion Tech Hub | Healthcare Data Scientist |
+                      Building and Deploying Digital Health Solutions to
+                      Improve Healthcare Delivery in Africa
                     </p>
                     <p className=" sm:text-[14px] text-[12px] font-[500] text-[#1A1A1ACC]">
-                      Location . Contact info
+                      <span className="text-[#1A1A1A99] font-[400]">United States</span>{" "}
+                      · <span className="text-[#0A66C2] font-[600]">Contact info</span>
+                    </p>
+                    <p className=" sm:text-[14px] text-[12px] font-[600] text-[#0A66C2] pt-[4px]">
+                      42,022 followers · 500+ connections
                     </p>
                   </section>
                   <section className=" flex-1  flex sm:justify-center items-center  justify-start">
@@ -307,11 +311,11 @@ function Benefits() {
                       <div className=" flex items-center sm:gap-[16px] gap-[8px] justify-center">
                         <img
                           className="w-[40px] sm:h-[40px]  h-[30px]"
-                          src={unilogo}
-                          alt="University of PH logo"
+                          src={unizikLogo}
+                          alt="Nnamdi Azikiwe University logo"
                         />{" "}
                         <p className=" sm:text-[16px] text-[10px] font-[600] text-[#1A1A1ACC] pb-[8px]">
-                          Univesity of PH
+                          Nnamdi Azikiwe University
                         </p>
                       </div>
                     </div>
@@ -354,36 +358,6 @@ function Benefits() {
                     </div>
                   </div>
                 </div>
-                <img
-                  className=" sm:w-[60px] sm:h-[60px] w-[50px] h-[50px] rounded-full object-cover absolute bottom-[42%] sm:left-5 left-8"
-                  src={metalogo}
-                  alt="Meta logo"
-                />
-                <img
-                  className="  sm:w-[60px] sm:h-[60px] w-[50px] h-[50px]  rounded-full object-cover absolute bottom-[60%] left-[55px]"
-                  src={applelogo}
-                  alt="Apple logo"
-                />
-                <img
-                  className="  sm:w-[60px] sm:h-[60px] w-[50px] h-[50px]  rounded-full object-cover absolute bottom-[80%] left-[120px]"
-                  src={googlelogo}
-                  alt="Google logo"
-                />
-                <img
-                  className="  sm:w-[60px] sm:h-[60px] w-[50px] h-[50px]  rounded-full object-cover absolute bottom-[72%] right-[160px]"
-                  src={microsoftlogo}
-                  alt="Microsoft logo"
-                />
-                <img
-                  className="  sm:w-[60px] sm:h-[60px] w-[50px] h-[50px]  rounded-full object-cover absolute bottom-[60%] right-[55px]"
-                  src={amazonlogo}
-                  alt="Amazon logo"
-                />
-                <img
-                  className="  sm:w-[60px] sm:h-[60px] w-[50px] h-[50px]  rounded-full object-cover absolute bottom-[38.5%] sm:right-5 right-8"
-                  src={notionlogo}
-                  alt="Notion logo"
-                />
               </div>
             </div>
           </motion.section>
@@ -457,7 +431,7 @@ function Benefits() {
                       </section>
                       <p className="text-[16px] font-[300] text-[#1A1A1A99] w-[536px]">
                         Live call started! We will be covering all your
-                        questions and thoughts concerning sourcing products.
+                        questions about your project, dashboard and portfolio.
                         Feel free to ask questions where you <br /> aren’t
                         clear.
                       </p>
