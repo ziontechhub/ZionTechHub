@@ -238,6 +238,16 @@ h3 + .ticks { margin-top: 1rem; }
 .faq summary:hover h3 { color: var(--blue); }
 .faq details p { padding-bottom: 1.5rem; color: var(--soft); }
 
+.faqlinks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; padding-bottom: 1.5rem; margin-top: -0.6rem; }
+.faqlinks a { font-weight: 600; }
+.five dd { color: var(--soft); }
+.five dd a { font-size: 1em; }
+.newshead { margin: 2.6rem 0 1rem; font-size: 1.5rem; }
+.news { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gap); }
+.news li { padding-top: 1rem; border-top: 2px solid var(--blue); }
+.news a { display: block; font-weight: 650; font-size: 1.12rem; }
+.news span { color: var(--soft); }
+
 .cta { background: var(--blue); color: #fff; position: relative; overflow: hidden; }
 .cta::before { content: ""; position: absolute; right: -60px; top: -70px; width: 560px; height: 560px; background: #fff; opacity: 0.13; mask: url("/logo.svg") center / contain no-repeat; -webkit-mask: url("/logo.svg") center / contain no-repeat; }
 .cta .wrap { position: relative; padding-block: clamp(3.8rem, 7.5vw, 6.6rem); }

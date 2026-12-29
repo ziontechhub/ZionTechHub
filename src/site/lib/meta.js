@@ -1,4 +1,4 @@
-import { SITE, FOUNDER } from "../data/site";
+import { SITE, FOUNDER, COMPANY } from "../data/site";
 import { PROGRAMS, programBySlug } from "../data/programs";
 import { PACKAGES } from "../data/packages";
 import { ARTICLES, articleBySlug } from "../data/articles";
@@ -13,6 +13,9 @@ export const organization = {
   "@id": SITE.url + "/#organization",
   name: SITE.name,
   alternateName: "ZTH",
+  legalName: COMPANY.legalName,
+  foundingDate: COMPANY.started,
+  identifier: { "@type": "PropertyValue", propertyID: "CAC registration number (Nigeria)", value: COMPANY.rc },
   url: SITE.url + "/",
   logo: SITE.url + "/icon-512.png",
   image: SITE.url + "/og.jpg",

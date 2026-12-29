@@ -19,6 +19,21 @@ export const SITE = {
   press: "https://guardian.ng/?p=2665158",
 };
 
+// Company facts confirmed by the founder on 29 December 2026.
+export const COMPANY = {
+  legalName: "Zion Tech Hub Limited",
+  rc: "RC\u00a07669041",
+  registered: "9 July 2024",
+  started: "2023",
+  refund: "If you're not satisfied with the program after your first two weeks, we refund 100% of your fee.",
+};
+export const NEWS = [
+  ["The Guardian Nigeria", "Our national data analytics hackathon", SITE.press],
+  ["THISDAY", "Our research team's plan for an AI tool that assesses heart disease risk", "https://www.thisdaylive.com/2025/08/07/zion-tech-hub-research-team-set-to-develop-ai-user-friendly-model-for-cardiovascular-disease-in-africa/"],
+  ["Techparley Africa", "How we equip Africans with digital skills", "https://www.linkedin.com/posts/techparley-africa_techtrends-instagood-fyi-activity-7491042803725127680-HRT9"],
+  ["Techparley Africa", "Our data analytics partnership with BraceMoni", "https://www.linkedin.com/posts/techparley-africa_techtrends-instagood-fyi-activity-7495451726024527873-ZBul"],
+];
+
 export const waLink = (text) =>
   `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`;
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { SITE, TEAM, FOUNDER, waLink } from "../data/site";
+import { SITE, TEAM, FOUNDER, waLink, COMPANY, NEWS } from "../data/site";
 import { PROGRAMS } from "../data/programs";
 import { PACKAGE_FAQS, packageById, fmtNgn } from "../data/packages";
 import { TESTIMONIALS } from "../data/testimonials";
@@ -82,7 +82,17 @@ export const About = () => (
         <p>We have trained more than 2,000 data professionals from over 31 countries.</p>
         <h2>Our mission</h2><ul className="ticks"><li>Equip people across Africa with practical, current technology skills, and make room for everyone who wants to learn.</li><li>Help businesses of every size grow with decisions based on data.</li><li>Connect trained people with opportunities at home and abroad.</li></ul>
         <h2>Our vision</h2><p>An Africa transformed by technology and recognised around the world as a centre of creativity and progress.</p></div></div></section>
-    <section className="section tint"><div className="wrap"><div className="head"><h2>Meet the team</h2></div>
+    <section className="section tint" id="company-facts"><div className="wrap"><div className="head"><h2>Company facts</h2></div>
+      <dl className="contact five">
+        <div><dt>Registered company</dt><dd>{COMPANY.legalName}, {COMPANY.rc}. Registered in Nigeria on {COMPANY.registered}.</dd></div>
+        <div><dt>Started in {COMPANY.started}</dt><dd>Founded by {FOUNDER.name} and based in Port Harcourt, Rivers State.</dd></div>
+        <div><dt>{SITE.google.rating} stars on Google</dt><dd><a href={SITE.google.url}>Read what students say</a></dd></div>
+        <div><dt>100% refund</dt><dd>{COMPANY.refund}</dd></div>
+        <div><dt>Certificates you can check</dt><dd>Every certificate has its own ID. <a href="/certificates">Verify a certificate</a></dd></div>
+      </dl>
+      <h3 className="newshead">In the news</h3>
+      <ul className="news">{NEWS.map(([who, what, url]) => <li key={url}><a href={url} rel="noopener">{who}</a><span>{what}</span></li>)}</ul></div></section>
+    <section className="section"><div className="wrap"><div className="head"><h2>Meet the team</h2></div>
       <ul className="team">{TEAM.map((t) => <li key={t.name}><img src={`/img/${t.img}.webp`} width="360" height="360" loading="lazy" alt={`Portrait of ${t.name}`} /><b>{t.name}</b><span>{t.role}</span>{t.linkedin && <a href={t.linkedin} rel="me noopener">LinkedIn</a>}</li>)}</ul></div></section>
     <Cta title="Work with us" text="Join a program, train your team or partner with us on an event." to="/contact-us" label="Contact us" />
   </>

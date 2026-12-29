@@ -1,4 +1,5 @@
 import { PACKAGE_FAQS } from "./packages";
+import { COMPANY, SITE } from "./site";
 export const GENERAL_FAQS = [
   ["What is Zion Tech Hub?", "Zion Tech Hub is a technology training company and data consultancy based in Port Harcourt, Nigeria. It runs 3-month bootcamps in data analytics, data engineering, data science, AI and cybersecurity, with programs built around specific industries such as healthcare, finance, sales and supply chain."],
   ["Do I need a technical background to join?", "No. The analytics programs start from the basics, and many students arrive from healthcare, finance, sales and other non-technical fields. You need a working computer, a reliable way to join live classes, and time to practise each week."],
@@ -9,7 +10,15 @@ export const GENERAL_FAQS = [
   ["Will I get a certificate?", "Yes. You receive a Zion Tech Hub certificate of completion when you finish. Employers can check certificates on our verification page."],
   ["Which program should I choose?", "Start with the industry you know. If you work in a hospital, choose Healthcare Data Analytics; in a bank, Financial Data Analytics; in sales, Sales and Marketing Analytics. If you are starting fresh, choose Data Analytics."],
 ];
+// A third item holds links shown under the answer.
+export const COMPANY_FAQS = [
+  GENERAL_FAQS[0],
+  ["Is Zion Tech Hub legit?", `Yes. ${COMPANY.legalName} is a registered Nigerian company (${COMPANY.rc}, registered ${COMPANY.registered}). Godsent Ndoma started it in ${COMPANY.started}, and it has trained more than 2,000 data professionals from over 31 countries. Students rate it ${SITE.google.rating} stars on Google, The Guardian Nigeria and THISDAY have reported on its work, and anyone can check a certificate on our website.`,
+    [["Read our Google reviews", SITE.google.url], ["Check a certificate", "/certificates"], ["See the company facts", "/about-us#company-facts"]]],
+  ["Can I get a refund?", `Yes. ${COMPANY.refund}`],
+];
 export const FAQ_GROUPS = [
-  ["About the training", GENERAL_FAQS],
+  ["About Zion Tech Hub", COMPANY_FAQS],
+  ["About the training", GENERAL_FAQS.slice(1)],
   ["Packages and prices", PACKAGE_FAQS],
 ];

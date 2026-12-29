@@ -49,7 +49,7 @@ export function Faq({ items, title = "Questions people ask", id }) {
   return (
     <section className="section" id={id}><div className="wrap split">
       <h2>{title}</h2>
-      <div className="faq">{items.map(([q, a]) => <details key={q}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}</div>
+      <div className="faq">{items.map(([q, a, links]) => <details key={q}><summary><h3>{q}</h3></summary><p>{a}</p>{links && <ul className="faqlinks">{links.map(([t, to]) => <li key={to}><a href={to}>{t}</a></li>)}</ul>}</details>)}</div>
     </div></section>
   );
 }
