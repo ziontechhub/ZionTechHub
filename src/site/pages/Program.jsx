@@ -14,7 +14,7 @@ export default function Program({ slug }) {
   const topic = p.name.toLowerCase().replace(/\bai\b/g, "AI");
   return (
     <>
-      <PageHead crumbs={[["Programs", "/programs"], [p.name, "/" + slug]]} title={p.h1} hl={p.h1.split(" training")[0]} lead={p.short}
+      <PageHead crumbs={[["Programs", "/programs"], [p.name, "/" + slug]]} title={p.h1} hl={p.h1.split(" training")[0]} lead={p.lead || p.short}
         aside={<ClassWindow title={p.modules[0][0]} note="Week 1" board={<Mark name={p.mark} />} />}>
         <p className="actions"><Link className="btn" to={`/enroll?program=${slug}`}>Enroll now</Link><a className="btn btn-line" href={waLink(`Hi, I'd like to ask about the ${p.name} program.`)}>Talk to an advisor</a></p>
       </PageHead>

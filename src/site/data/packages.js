@@ -72,6 +72,8 @@ export const COMPARE = [
 
 export const PACKAGE_FAQS = [
   ["How much does a Zion Tech Hub program cost?", "Every program is available in three packages. Basic costs $110 (₦159,000), the Global Talent Package costs $500 (₦727,000) and For You costs $799 (₦1,100,000). The price is the same whichever program you choose."],
+  ["Can I pay in installments?", "Yes. Message us on WhatsApp or email before you enroll and we'll agree a payment plan with you."],
+  ["Do you offer scholarships?", "Yes. Places and dates vary by cohort, so message us to ask what is open now."],
   ["What is the difference between Basic and the Global Talent Package?", "Both include the same 3-month bootcamp and community. The Global Talent Package adds projects tailored to your industry, a finished portfolio, a CV rewritten for global roles, a rebuilt LinkedIn profile and job placement support."],
   ["Who is the For You package for?", "For You is for people who can't fit a general class into their week, such as shift workers, business owners and parents. You learn one-to-one, and we plan the sessions around your schedule."],
   ["Does the Global Talent Package guarantee a job?", "No training provider can control a hiring decision. The package includes job placement support, along with the evidence to apply with: relevant projects, a strong CV and a LinkedIn profile that shows your skills to employers in Nigeria and abroad."],
