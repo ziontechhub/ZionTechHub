@@ -26,6 +26,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: dist/
-          server-dir: /public_html/
+          # The FTP account opens directly in the website's public folder
+          server-dir: /
           protocol: ftp
           port: 21

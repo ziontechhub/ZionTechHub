@@ -23,6 +23,9 @@ RewriteRule ^consult/?$ /data-consultation [L,R=301]
 RewriteRule ^partnerwithus/?$ /partner-with-us [L,R=301]
 RewriteRule ^advanced-data-analytics/?$ /data-analytics [L,R=301]
 
+# Copy left by an upload to the wrong folder
+RewriteRule ^public_html/(.*)$ /$1 [L,R=301]
+
 # Page address without .html
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+)/$ /$1 [L,R=301]
@@ -34,6 +37,10 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(dashboard(/.*)?|signin|signup|create-admin)/?$ /staff.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(blog|certificates)/[^/]+/?$ /app.html [L]
+</IfModule>
+
+<IfModule mod_alias.c>
+RedirectMatch 301 ^/public_html/(.*)$ /$1
 </IfModule>
 
 <IfModule mod_headers.c>
