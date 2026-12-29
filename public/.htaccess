@@ -1,0 +1,57 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_dir.c>
+DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^\.well-known/ - [L]
+
+# One address: https, no www
+RewriteCond %{HTTP_HOST} ^www\.ziontechub\.com$ [NC]
+RewriteRule ^ https://ziontechub.com%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^ziontechub\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://ziontechub.com%{REQUEST_URI} [L,R=301]
+
+# Old addresses
+RewriteRule ^consult/?$ /data-consultation [L,R=301]
+RewriteRule ^partnerwithus/?$ /partner-with-us [L,R=301]
+RewriteRule ^advanced-data-analytics/?$ /data-analytics [L,R=301]
+
+# Page address without .html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([^.]+)$ /$1.html [L]
+
+# Pages that load in the browser
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(dashboard(/.*)?|signin|signup|create-admin)/?$ /staff.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(blog|certificates)/[^/]+/?$ /app.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml application/xml text/xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>

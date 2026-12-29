@@ -92,6 +92,16 @@ function Certificates() {
 
         "Financial Data Analytics",
 
+        "Data Analytics",
+
+        "Supply Chain Analytics",
+
+        "Data Engineering",
+
+        "Cybersecurity",
+
+        "AI ML Engineering",
+
     ];
 
     useEffect(() => {

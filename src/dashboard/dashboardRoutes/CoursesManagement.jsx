@@ -27,12 +27,15 @@ function CoursesManagement() {
       });
       
       const defaultCourses = [
-        { id: 1, name: "Healthcare Data Analytics", students: courseCount["Healthcare Data Analytics"] || 0, price: 99, status: "active", duration: "12 weeks" },
-        { id: 2, name: "Financial Data Analytics", students: courseCount["Financial Data Analytics"] || 0, price: 99, status: "active", duration: "12 weeks" },
-        { id: 3, name: "Sales and Marketing Data Analytics", students: courseCount["Sales and Marketing Data Analytics"] || 0, price: 99, status: "active", duration: "12 weeks" },
-        { id: 4, name: "Supply Chain Analytics", students: courseCount["Supply Chain Analytics"] || 0, price: 99, status: "active", duration: "12 weeks" },
-        { id: 5, name: "Data Science and AI", students: courseCount["Data Science and AI"] || 0, price: 99, status: "active", duration: "24 weeks" },
-        { id: 6, name: "AI Automation", students: courseCount["AI Automation"] || 0, price: 99, status: "active", duration: "12 weeks" }
+        { id: 1, name: "Data Analytics", students: courseCount["Data Analytics"] || 0, price: 110, status: "active", duration: "12 weeks" },
+        { id: 2, name: "Healthcare Data Analytics", students: courseCount["Healthcare Data Analytics"] || 0, price: 110, status: "active", duration: "12 weeks" },
+        { id: 3, name: "Financial Data Analytics", students: courseCount["Financial Data Analytics"] || 0, price: 110, status: "active", duration: "12 weeks" },
+        { id: 4, name: "Sales and Marketing Data Analytics", students: courseCount["Sales and Marketing Data Analytics"] || 0, price: 110, status: "active", duration: "12 weeks" },
+        { id: 5, name: "Supply Chain Analytics", students: courseCount["Supply Chain Analytics"] || 0, price: 110, status: "active", duration: "12 weeks" },
+        { id: 6, name: "Data Engineering", students: courseCount["Data Engineering"] || 0, price: 110, status: "active", duration: "12 weeks" },
+        { id: 7, name: "Cybersecurity", students: courseCount["Cybersecurity"] || 0, price: 110, status: "active", duration: "12 weeks" },
+        { id: 8, name: "Data Science and AI", students: courseCount["Data Science and AI"] || 0, price: 110, status: "active", duration: "12 weeks" },
+        { id: 9, name: "AI ML Engineering", students: courseCount["AI ML Engineering"] || 0, price: 110, status: "active", duration: "12 weeks" }
       ];
       
       setCourses(defaultCourses);

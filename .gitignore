@@ -70,3 +70,7 @@ node_modules/
 public/TESTIMONIALVIDEO.mp4
 public/TESTIMONIALVIDEO2.mp4
 dist.zip
+
+dist/
+dist-ssr/
+.DS_Store

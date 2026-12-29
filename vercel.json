@@ -1,5 +1,17 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/consult", "destination": "/data-consultation", "permanent": true },
+    { "source": "/partnerwithus", "destination": "/partner-with-us", "permanent": true },
+    { "source": "/advanced-data-analytics", "destination": "/data-analytics", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/dashboard/:path*", "destination": "/staff" },
+    { "source": "/:page(signin|signup|create-admin)", "destination": "/staff" },
+    { "source": "/:section(blog|certificates)/:slug", "destination": "/app" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "(?<h>.*)\\.vercel\\.app" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }

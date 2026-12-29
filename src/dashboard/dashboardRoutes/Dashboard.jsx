@@ -67,20 +67,23 @@ function Dashboard() {
     });
 
     const baseCourses = [
+      "Data Analytics",
       "Healthcare Data Analytics",
       "Financial Data Analytics",
       "Sales and Marketing Data Analytics",
       "Supply Chain Analytics",
+      "Data Engineering",
+      "Cybersecurity",
       "Data Science and AI",
-      "AI Automation",
+      "AI ML Engineering",
     ];
 
     const courses = baseCourses.map((name, i) => ({
       id: i,
       name,
       students: courseCount[name] || 0,
-      price: 99,
-      duration: i === 4 ? "24 weeks" : "12 weeks",
+      price: 110,
+      duration: "12 weeks",
       status: "active",
     }));
 
@@ -120,7 +123,10 @@ function Dashboard() {
       "Sales and Marketing Data Analytics": "#f59e0b",
       "Supply Chain Analytics": "#8b5cf6",
       "Data Science and AI": "#ef4444",
-      "AI Automation": "#06b6d4",
+      "AI ML Engineering": "#06b6d4",
+      "Data Analytics": "#0ea5e9",
+      "Data Engineering": "#f97316",
+      "Cybersecurity": "#14b8a6",
     };
     return map[name] || "#6b7280";
   };

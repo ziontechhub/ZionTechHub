@@ -268,6 +268,9 @@ function CreateBlog() {
             <option value="Data Science and AI">
               Data Science and AI
             </option>
+            <option value="Data Engineering">Data Engineering</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Careers">Careers</option>
             <option value="AI Automation">
               AI Automation
             </option>
