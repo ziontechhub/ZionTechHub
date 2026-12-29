@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import "./index.css";
-import CreateAdmin from "./scripts/CreateAdmin";
 import DashContainer from "./dashboard/DashContainer";
 import Dashboard from "./dashboard/dashboardRoutes/Dashboard";
 import RegistrationsManagement from "./dashboard/dashboardRoutes/RegistrationsManagement";
@@ -12,7 +11,6 @@ import CreateBlog from "./dashboard/dashboardRoutes/CreateBlog";
 import ViewBlogs from "./dashboard/dashboardRoutes/ViewBlogs";
 import Users from "./dashboard/dashboardRoutes/Users";
 import Signin from "./dashboard/dashboardRoutes/Signin";
-import Signup from "./dashboard/dashboardRoutes/SignUp";
 import CreateWebinar from "./dashboard/dashboardRoutes/CreateWebinar";
 import CourseRegistrants from "./dashboard/dashboardRoutes/CourseRegistrants";
 import Partners from "./dashboard/dashboardRoutes/Partners";
@@ -24,7 +22,6 @@ export default function AdminApp() {
     <div className="overflow-hidden">
       <Toaster position="top-right" />
       <Routes>
-        <Route path="/create-admin" element={<CreateAdmin />} />
         <Route path="/dashboard" element={<DashContainer />}>
           <Route path="home" element={<Dashboard />} />
           <Route path="viewblogs" element={<ViewBlogs />} />
@@ -39,7 +36,6 @@ export default function AdminApp() {
           <Route path="certificate" element={<Certificates />} />
         </Route>
         <Route path="/signin" element={<Signin />} />
-        <Route path="/signup" element={<Signup />} />
       </Routes>
     </div>
   );

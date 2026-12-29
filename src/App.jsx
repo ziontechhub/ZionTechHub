@@ -4,7 +4,7 @@ import { publicRoutes } from "./site/routes";
 
 // Staff pages load separately so visitors never download them.
 const AdminApp = lazy(() => import("./AdminApp"));
-const STAFF = /^\/(dashboard(\/|$)|signin\/?$|signup\/?$|create-admin\/?$)/;
+const STAFF = /^\/(dashboard(\/|$)|signin\/?$)/;
 
 export default function App() {
   const location = useLocation();

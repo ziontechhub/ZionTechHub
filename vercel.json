@@ -8,7 +8,7 @@
   ],
   "rewrites": [
     { "source": "/dashboard/:path*", "destination": "/staff" },
-    { "source": "/:page(signin|signup|create-admin)", "destination": "/staff" },
+    { "source": "/signin", "destination": "/staff" },
     { "source": "/:section(blog|certificates)/:slug", "destination": "/app" }
   ],
   "headers": [
