@@ -55,7 +55,7 @@ export function Enroll() {
       setTimeout(() => { window.location.href = wa; }, 4000);
     } catch (err) {
       console.error("Registration error:", err);
-      setState({ busy: false, error: `Your registration wasn't saved. Check your connection and try again, or message us on WhatsApp at ${SITE.whatsapp}.` });
+      setState({ busy: false, error: `Your registration wasn't saved. Check your connection and try again, or message us on WhatsApp at ${SITE.phone}.` });
     }
   };
   if (state.done) return (

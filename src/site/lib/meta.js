@@ -1,4 +1,4 @@
-import { SITE } from "../data/site";
+import { SITE, FOUNDER } from "../data/site";
 import { PROGRAMS, programBySlug } from "../data/programs";
 import { PACKAGES } from "../data/packages";
 import { ARTICLES, articleBySlug } from "../data/articles";
@@ -20,7 +20,7 @@ export const organization = {
   email: SITE.email,
   telephone: SITE.phone.replace(/ /g, ""),
   address: { "@type": "PostalAddress", addressLocality: "Port Harcourt", addressRegion: "Rivers State", addressCountry: "NG" },
-  founder: { "@type": "Person", name: "Ndoma Godsent", jobTitle: "Chief Executive Officer" },
+  founder: { "@type": "Person", name: FOUNDER.name, jobTitle: FOUNDER.role, image: SITE.url + "/img/founder.webp", sameAs: [FOUNDER.linkedin] },
   sameAs: [SITE.social.LinkedIn, SITE.social.Instagram, SITE.social.Facebook],
   knowsAbout: PROGRAMS.map((p) => p.name),
 };
@@ -33,16 +33,22 @@ const course = (p) => ({
   hasCourseInstance: [{ "@type": "CourseInstance", courseMode: "Online", courseSchedule: { "@type": "Schedule", duration: "P3M", repeatFrequency: "Weekly", repeatCount: 12 } }],
 });
 
+const video = (id, name, description, duration) => ({ "@type": "VideoObject", name, description, thumbnailUrl: `${SITE.url}/video/${id}.jpg`, contentUrl: `${SITE.url}/video/${id}.mp4`, uploadDate: "2026-12-28T00:00:00+01:00", duration, publisher: ORG });
+const VIDEOS = [
+  video("onyinye", "Onyinye's Zion Tech Hub story", "Data analyst Onyinye explains how she went from feeling stuck to learning financial data analytics at Zion Tech Hub.", "PT1M30S"),
+  video("summit", "Godsent Ndoma at the Africa Digital Health Summit", "Zion Tech Hub founder Godsent Ndoma speaks on a panel at the Africa Digital Health Summit.", "PT28S"),
+];
+
 const STATIC = {
-  "/": { title: "Online Data, AI and Cybersecurity Training", desc: "Train here, work globally. Live online programs in data analytics, AI, data engineering and cybersecurity for global tech careers. From $110 (₦159,000).", ld: () => [{ "@type": "WebSite", "@id": SITE.url + "/#website", url: SITE.url + "/", name: SITE.name, publisher: ORG, inLanguage: "en" }, faqPage(GENERAL_FAQS.slice(0, 6))] },
+  "/": { title: "Online Data, AI and Cybersecurity Training", desc: "Train here, work globally. Live online programs in data analytics, AI, data engineering and cybersecurity for global tech careers. From $110 (₦159,000).", ld: () => [{ "@type": "WebSite", "@id": SITE.url + "/#website", url: SITE.url + "/", name: SITE.name, publisher: ORG, inLanguage: "en" }, ...VIDEOS, faqPage(GENERAL_FAQS.slice(0, 6))] },
   "/programs": { title: "Tech Programs: Data, AI and Cybersecurity", desc: "Compare nine live 3-month programs in data analytics, healthcare, finance, sales, supply chain, data engineering, cybersecurity, data science and AI.", ld: () => [{ "@type": "ItemList", itemListElement: PROGRAMS.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs("/" + p.slug), name: p.name })) }, crumbs([["Programs", "/programs"]])] },
   "/packages": { title: "Packages and Prices: Basic, Global Talent, For You", desc: "Compare Zion Tech Hub packages: Basic at $110 (₦159,000), Global Talent at $500 (₦727,000) and one-to-one For You training at $799 (₦1,100,000).", ld: () => [faqPage(PACKAGE_FAQS), crumbs([["Packages", "/packages"]])] },
   "/for-you": { title: "For You: One-to-One Data and Tech Training", desc: "Private data, AI or cybersecurity training planned around your schedule. One-to-one sessions at your pace for $799 (₦1,100,000).", ld: () => [{ "@type": "Service", name: "For You one-to-one training", provider: ORG, serviceType: "Private technology training", offers: offers().filter((o) => o.name === "For You"), description: "One-to-one training planned around the student's schedule." }, crumbs([["For You", "/for-you"]])] },
   "/success-stories": { title: "Student Stories and Reviews", desc: "Read what Zion Tech Hub students in healthcare, finance, sales and data science say about their training, in their own words.", ld: () => [crumbs([["Student stories", "/success-stories"]])] },
   "/faq": { title: "Frequently Asked Questions", desc: "Answers about Zion Tech Hub programs: prices, class times, how online classes work, certificates, requirements and how to choose a program.", ld: () => [faqPage(FAQ_GROUPS.flatMap((g) => g[1])), crumbs([["FAQ", "/faq"]])] },
-  "/about-us": { title: "About Us: Mission, Team and Story", desc: "Zion Tech Hub is a Port Harcourt technology training company and data consultancy led by Ndoma Godsent. Meet the team and see what we stand for.", ld: () => [{ "@type": "AboutPage", url: abs("/about-us"), mainEntity: ORG }, crumbs([["About us", "/about-us"]])] },
+  "/about-us": { title: "About Us: Mission, Team and Story", desc: "Zion Tech Hub is a Port Harcourt technology training company and data consultancy founded by Godsent Ndoma. Meet the team and see what we stand for.", ld: () => [{ "@type": "AboutPage", url: abs("/about-us"), mainEntity: ORG }, crumbs([["About us", "/about-us"]])] },
   "/data-consultation": { title: "Data Consulting Services in Nigeria", desc: "Data strategy, reporting, governance, warehousing and machine learning support for organisations in Nigeria and beyond. Book a consultation.", ld: () => [{ "@type": "Service", name: "Data consulting", provider: ORG, areaServed: "Nigeria", serviceType: "Data consulting", description: "Data strategy, governance, quality, integration, warehousing, business intelligence and machine learning support." }, crumbs([["Data consulting", "/data-consultation"]])] },
-  "/contact-us": { title: "Contact Us by Phone, WhatsApp or Email", desc: "Talk to Zion Tech Hub about training or data consulting. Call +234 902 366 7623, message us on WhatsApp or email info@ziontechub.com.", ld: () => [{ "@type": "ContactPage", url: abs("/contact-us"), mainEntity: ORG }, crumbs([["Contact us", "/contact-us"]])] },
+  "/contact-us": { title: "Contact Us by Phone, WhatsApp or Email", desc: "Talk to Zion Tech Hub about training or data consulting. Call +234 805 509 4738, message us on WhatsApp or email info@ziontechub.com.", ld: () => [{ "@type": "ContactPage", url: abs("/contact-us"), mainEntity: ORG }, crumbs([["Contact us", "/contact-us"]])] },
   "/enroll": { title: "Enroll in a Program", desc: "Choose a program and package, then register for the next Zion Tech Hub cohort. Packages start at $110 (₦159,000).", ld: () => [crumbs([["Enroll", "/enroll"]])] },
   "/blog": { title: "Guides on Data, AI and Cybersecurity Careers", desc: "Practical guides on becoming a data analyst, healthcare analytics, cybersecurity careers, portfolio projects and applying for global data jobs.", ld: () => [{ "@type": "Blog", url: abs("/blog"), name: "Zion Tech Hub guides", publisher: ORG }, crumbs([["Guides", "/blog"]])] },
   "/zion-tech-hub-hackathon": { title: "Data Hackathon for Analysts and Data Scientists", desc: "Join the Zion Tech Hub hackathon: small teams, a real-world data problem, cash prizes and work worth adding to your portfolio.", ld: () => [crumbs([["Hackathon", "/zion-tech-hub-hackathon"]])] },

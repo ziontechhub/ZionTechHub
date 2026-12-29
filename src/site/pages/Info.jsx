@@ -1,11 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { SITE, TEAM, waLink } from "../data/site";
+import { SITE, TEAM, FOUNDER, waLink } from "../data/site";
 import { PROGRAMS } from "../data/programs";
 import { PACKAGE_FAQS, packageById, fmtNgn } from "../data/packages";
 import { TESTIMONIALS } from "../data/testimonials";
 import { GENERAL_FAQS, FAQ_GROUPS } from "../data/faqs";
-import { PageHead, ProgramCards, PackageCards, CompareTable, Faq, Quote, Cta, Img, Tone } from "../ui";
+import { PageHead, ProgramCards, PackageCards, CompareTable, Faq, Quote, Cta, Tone } from "../ui";
 
 export const Programs = () => (
   <>
@@ -77,13 +77,13 @@ export const FaqPage = () => (
 export const About = () => (
   <>
     <PageHead crumbs={[["About us", "/about-us"]]} title="Training data professionals for global careers" hl="global careers" lead="Zion Tech Hub is a technology training company and data consultancy based in Port Harcourt, Nigeria." />
-    <section className="section why"><div className="wrap"><figure><Img name="founder" w={900} h={1125} sizes="(max-width: 900px) 100vw, 440px" alt="Ndoma Godsent, Chief Executive Officer of Zion Tech Hub" /><figcaption><b>Ndoma Godsent</b>Chief Executive Officer</figcaption></figure>
+    <section className="section why"><div className="wrap"><figure><img src="/video/summit.jpg" width="496" height="464" loading="lazy" alt="Godsent Ndoma speaking on a panel at the Africa Digital Health Summit" /><figcaption><b>{FOUNDER.name}</b>Speaking at the Africa Digital Health Summit</figcaption></figure>
       <div className="prose"><h2>What we do</h2><p>We run live training and mentorship in data analytics, data engineering, data science, AI and cybersecurity. We also train company teams and advise organisations on how to use their data.</p>
         <p>We have trained more than 2,000 data professionals from over 31 countries.</p>
         <h2>Our mission</h2><ul className="ticks"><li>Equip people across Africa with practical, current technology skills, and make room for everyone who wants to learn.</li><li>Help businesses of every size grow with decisions based on data.</li><li>Connect trained people with opportunities at home and abroad.</li></ul>
         <h2>Our vision</h2><p>An Africa transformed by technology and recognised around the world as a centre of creativity and progress.</p></div></div></section>
     <section className="section tint"><div className="wrap"><div className="head"><h2>Meet the team</h2></div>
-      <ul className="team">{TEAM.map((t) => <li key={t.name}><img src={`/img/team-${t.img}.webp`} width="360" height="420" loading="lazy" alt={`Portrait of ${t.name}`} /><b>{t.name}</b><span>{t.role}</span></li>)}</ul></div></section>
+      <ul className="team">{TEAM.map((t) => <li key={t.name}><img src={`/img/${t.img}.webp`} width="360" height="360" loading="lazy" alt={`Portrait of ${t.name}`} /><b>{t.name}</b><span>{t.role}</span>{t.linkedin && <a href={t.linkedin} rel="me noopener">LinkedIn</a>}</li>)}</ul></div></section>
     <Cta title="Work with us" text="Join a program, train your team or partner with us on an event." to="/contact-us" label="Contact us" />
   </>
 );
@@ -92,8 +92,7 @@ export const Contact = () => (
   <>
     <PageHead crumbs={[["Contact us", "/contact-us"]]} title="Contact us" hl="us" lead={`We're available ${SITE.hours}.`} />
     <section className="section"><div className="wrap"><dl className="contact">
-      <div><dt>WhatsApp</dt><dd><a href={waLink("Hi, I have a question about Zion Tech Hub.")}>{SITE.whatsapp}</a><p>Best for questions about programs, prices and start dates.</p></dd></div>
-      <div><dt>Phone</dt><dd><a href={"tel:" + SITE.phone.replace(/ /g, "")}>{SITE.phone}</a><p>Call during working hours.</p></dd></div>
+      <div><dt>Call or WhatsApp</dt><dd><a href={"tel:" + SITE.phone.replace(/ /g, "")}>{SITE.phone}</a><p><a href={waLink("Hi, I have a question about Zion Tech Hub.")}>Message us on WhatsApp</a></p></dd></div>
       <div><dt>Email</dt><dd><a href={"mailto:" + SITE.email}>{SITE.email}</a><p>For general enquiries, partnerships and certificates.</p></dd></div>
       <div><dt>Company training</dt><dd><a href={"mailto:" + SITE.salesEmail}>{SITE.salesEmail}</a><p>For team training and consulting projects.</p></dd></div>
       <div><dt>Location</dt><dd>Port Harcourt, Rivers State, Nigeria<p>All our training is live and online, so you can join from anywhere.</p></dd></div>

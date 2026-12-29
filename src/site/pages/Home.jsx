@@ -2,15 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { GENERAL_FAQS } from "../data/faqs";
 import { STUDENTS, student } from "../data/students";
-import { waLink } from "../data/site";
-import { ProgramCards, PackageCards, Faq, Cta, Tone, Face, Flag, ClassWindow } from "../ui";
+import { waLink, FOUNDER } from "../data/site";
+import { ProgramCards, PackageCards, Faq, Cta, Tone, Face, Flag } from "../ui";
+import { ClassVideo, VideoCard } from "../video";
 
-const Bars = () => (
-  <svg viewBox="0 0 310 180" role="img" aria-label="Bar chart of practice sales data rising over six months">
-    <path d="M12 170h290" stroke="#c9d1de" strokeWidth="2" />
-    {[[52, "#a9c3ff"], [70, "#a9c3ff"], [64, "#a9c3ff"], [92, "#6e99fb"], [108, "#6e99fb"], [138, "#034fe3"]].map(([v, c], i) => <rect key={i} x={24 + i * 46} y={170 - v} width="28" height={v} rx="4" fill={c} />)}
-  </svg>
-);
 const Note = ({ id }) => {
   const s = student(id);
   return (
@@ -40,6 +35,16 @@ export default function Home() {
       </ul></section>
 
       <section className="section"><div className="wrap">
+        <div className="head"><h2><Tone hl="Hear from">Hear from our student and founder</Tone></h2></div>
+        <div className="proof">
+          <article className="proof-story"><VideoCard name="onyinye" w={480} h={832} label="Onyinye tells her Zion Tech Hub story" />
+            <div><blockquote>“I almost didn’t go. I am so glad I did.”</blockquote><p><b>Onyinye</b>Data Analyst</p></div></article>
+          <article className="proof-talk"><VideoCard name="summit" w={496} h={464} label="Godsent Ndoma speaking at the Africa Digital Health Summit" />
+            <div><h3>Our founder at the Africa Digital Health Summit</h3><p><b>{FOUNDER.name}</b>{FOUNDER.role}</p></div></article>
+        </div>
+      </div></section>
+
+      <section className="section flush"><div className="wrap">
         <div className="head"><h2><Tone hl="Find your country">Find your country in our classroom</Tone></h2><p>Our students join live from 31+ countries.</p></div>
         <ul className="countries">{STUDENTS.map((s) => <li key={s.id}><span className="faceflag"><Face id={s.id} name={s.name} size={132} /><Flag code={s.flag} size={42} /></span><h3>{s.country}</h3><p>{s.name}<br />{s.role}</p></li>)}</ul>
       </div></section>
@@ -52,13 +57,14 @@ export default function Home() {
       <section className="section"><div className="wrap">
         <div className="head"><h2><Tone hl="How we get you">How we get you job-ready</Tone></h2></div>
         <div className="bento">
-          <article className="b-class"><h3>Live online classes</h3><p>Join from anywhere. Rewatch when you need to.</p><ClassWindow title="Monthly sales" note="Practice data" board={<Bars />} /></article>
-          <article className="b-side t-blue"><div><span className="tag">Global Talent</span><h3>LinkedIn that gets noticed</h3><p>We rebuild your profile with you.</p></div>
-            <div className="profile" aria-hidden="true"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="37" fill="#dfe9ff" /><circle cx="37" cy="30" r="12" fill="#034fe3" /><path d="M14 65a24 24 0 0 1 46 0A37 37 0 0 1 14 65z" fill="#034fe3" /></svg><b>Your name here</b><p>Data Analyst, open to global roles</p><ul className="chips"><li>SQL</li><li>Power BI</li><li>Excel</li></ul></div></article>
-          <article className="t-green"><span className="tag">Global Talent</span><h3>Projects from your industry</h3><p>Work you can show an employer.</p><ul className="chips"><li>Hospital wait times</li><li>Fraud alerts</li><li>Sales forecast</li><li>Stock planning</li></ul></article>
-          <article className="t-amber"><span className="tag">Global Talent</span><h3>A CV for global jobs</h3><p>Rewritten around results, not duties.</p><p className="slip"><del>Made monthly reports</del><br /><b>Cut reporting from two days to two hours</b></p></article>
-          <article><h3>Mentors and community</h3><p>Ask questions between classes.</p><p className="faces">{["godsent", "samuel", "aphiwe", "satya"].map((k) => <Face key={k} id={k} name="" size={68} />)}</p></article>
-          <article className="b-job"><div><span className="tag">Global Talent</span><h3>Job placement support</h3><p>We support your job search, not just your studies.</p></div><Link className="btn" to="/enroll?package=global">Enroll in Global Talent</Link></article>
+          <article className="b-class"><h3>Live online classes</h3><p>Join from anywhere. Rewatch when you need to.</p><ClassVideo /></article>
+          <article className="b-side t-green"><div><span className="tag">Global Talent</span><h3>Projects from your industry</h3><p>Work you can show an employer.</p></div><ul className="chips"><li>Hospital wait times</li><li>Fraud alerts</li><li>Sales forecast</li><li>Stock planning</li></ul></article>
+          <article className="b-side t-amber"><div><span className="tag">Global Talent</span><h3>A CV for global jobs</h3><p>Rewritten around results, not duties.</p></div><p className="slip"><del>Made monthly reports</del><br /><b>Cut reporting from two days to two hours</b></p></article>
+          <article className="b-linkedin t-blue"><div><span className="tag">Global Talent</span><h3>LinkedIn that gets noticed</h3><p>We build your LinkedIn profile to stand out to recruiters and hiring managers.</p>
+            <p className="b-founder"><b>{FOUNDER.name}, our founder</b><br /><a href={FOUNDER.linkedin} rel="me noopener">42,000+ followers on LinkedIn</a></p></div>
+            <a className="shot" href={FOUNDER.linkedin} rel="me noopener"><img src="/img/linkedin-godsent.webp" width="932" height="592" loading="lazy" decoding="async" alt="LinkedIn profile of Godsent Ndoma, founder of Zion Tech Hub, with 42,746 followers" /></a></article>
+          <article className="b-job"><span className="tag">Global Talent</span><h3>Job placement support</h3><p>We support your job search, not just your studies.</p><Link className="btn" to="/enroll?package=global">Enroll in Global Talent</Link></article>
+          <article className="b-side"><div><h3>Mentors and community</h3><p>Ask questions between classes.</p></div><p className="faces">{["godsent", "samuel", "aphiwe", "satya"].map((k) => <Face key={k} id={k} name="" size={68} />)}</p></article>
         </div>
       </div></section>
 

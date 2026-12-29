@@ -98,7 +98,7 @@ ${link("Packages and prices", "/packages", "Full comparison of the three package
 ${link("About", "/about-us", "Mission, vision and team.")}
 ${link("Student stories", "/success-stories", "Testimonials in students' own words.")}
 ${link("Data consulting", "/data-consultation", "Services for organisations.")}
-${link("Contact", "/contact-us", `${SITE.email}, ${SITE.phone}, WhatsApp ${SITE.whatsapp}.`)}
+${link("Contact", "/contact-us", `${SITE.email}, phone and WhatsApp ${SITE.phone}.`)}
 
 ## Common questions
 ${FAQ_GROUPS.flatMap((g) => g[1]).map(([q, a]) => `### ${q}\n${a}`).join("\n\n")}
