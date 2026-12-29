@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { SITE } from "./data/site";
 import { PROGRAMS } from "./data/programs";
 import { getMeta } from "./lib/meta";
+import WhatsApp from "./WhatsApp";
 
 const NAV = [["Programs", "/programs"], ["Packages", "/packages"], ["Students", "/success-stories"], ["Consulting", "/data-consultation"], ["About", "/about-us"]];
 
@@ -55,6 +56,7 @@ export default function Layout() {
           {[["About us", "/about-us"], ["Data consulting", "/data-consultation"], ["Partner with us", "/partner-with-us"], ["Partnership program", "/zth-partnership-program"], ["Verify a certificate", "/certificates"], ["Contact us", "/contact-us"]].map(([n, p]) => <li key={p}><Link to={p}>{n}</Link></li>)}</ul></nav>
         <p className="legal">© 2026 Zion Tech Hub</p>
       </div></footer>
+      <WhatsApp />
     </div>
   );
 }
