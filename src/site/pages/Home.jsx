@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { GENERAL_FAQS } from "../data/faqs";
 import { STUDENTS, student } from "../data/students";
-import { waLink, FOUNDER } from "../data/site";
+import { SITE, waLink, FOUNDER } from "../data/site";
 import { ProgramCards, PackageCards, Faq, Cta, Tone, Face, Flag } from "../ui";
 import { ClassVideo, VideoCard } from "../video";
 
@@ -24,6 +24,7 @@ export default function Home() {
           <h1>Train here, <br />work <span className="tone">globally</span></h1>
           <p className="lead">Live training in data, AI and cybersecurity for global tech careers.</p>
           <p className="actions"><Link className="btn" to="/enroll">Enroll now</Link><a className="btn btn-line" href={waLink("Hi, I'd like to speak to an advisor about your programs.")}>Talk to an advisor</a></p>
+          <a className="rated" href={SITE.google.url} target="_blank" rel="noopener"><svg viewBox="0 0 120 24" width="120" height="24" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <path key={i} transform={`translate(${i * 24} 0)`} fill="#f5a300" d="M12 2.2l2.95 6.2 6.8.88-4.98 4.7 1.26 6.74L12 17.4l-6.03 3.32 1.26-6.74-4.98-4.7 6.8-.88z" />)}</svg><span><b>Rated {SITE.google.rating} on Google</b> <span className="rated-more">Read our reviews</span></span></a>
         </div>
         <div className="hero-art"><img className="africa" src="/logo.svg" width="600" height="600" alt="" /><Note id="linda" /><Note id="satya" /><Note id="timothy" /></div>
       </div></section>

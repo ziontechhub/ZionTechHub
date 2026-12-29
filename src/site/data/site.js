@@ -6,7 +6,7 @@ export const SITE = {
   phone: "+234 805 509 4738",
   whatsappNumber: "2348055094738",
   community: "https://chat.whatsapp.com/Dlrzt1SyKuOHKeYInUmd1X?mode=gi_t",
-  hours: "Monday to Friday, 8am to 5pm (Nigerian time)",
+  hours: "Monday to Saturday, 9am to 5pm (Nigerian time)",
   updated: "2026-12-28",
   social: {
     LinkedIn: "https://www.linkedin.com/company/zion-tech-hub/",
@@ -14,6 +14,8 @@ export const SITE = {
     Facebook: "https://www.facebook.com/share/1FB5PYjfkN/",
     Discord: "https://discord.com/invite/s9PpHNv8h3",
   },
+  // Rating shown on the homepage. Check it against the Google profile when new reviews come in.
+  google: { rating: "4.9", url: "https://www.google.com/maps?cid=15259496106025204433" },
   press: "https://guardian.ng/?p=2665158",
 };
 

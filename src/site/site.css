@@ -75,6 +75,11 @@ body { margin: 0; }
 .hero h1 { font-size: clamp(3rem, 6.6vw, 6rem); line-height: 1; letter-spacing: -0.05em; }
 .pill { display: inline-flex; align-items: center; gap: 0.6rem; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 0.5rem 1.1rem; font-size: 1rem; font-weight: 500; margin-bottom: 1.7rem; }
 .pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #12915a; }
+.rated { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; min-height: 44px; margin-top: 1.5rem; color: var(--ink); text-decoration: none; }
+.rated svg { flex: none; }
+.rated b { font-weight: 650; }
+.rated-more { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; margin-left: 0.3rem; }
+.site .rated:hover { color: var(--ink); }
 .hero-art { position: relative; display: grid; gap: 0.9rem; padding-block: 1.5rem; }
 .africa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0.86; }
 .note { position: relative; width: min(100%, 268px); padding: 1.1rem; border-radius: 16px; background: rgb(255 255 255 / 0.95); box-shadow: 0 18px 40px rgb(10 34 92 / 0.16); }

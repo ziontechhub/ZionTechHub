@@ -21,7 +21,7 @@ export const organization = {
   telephone: SITE.phone.replace(/ /g, ""),
   address: { "@type": "PostalAddress", addressLocality: "Port Harcourt", addressRegion: "Rivers State", addressCountry: "NG" },
   founder: { "@type": "Person", name: FOUNDER.name, jobTitle: FOUNDER.role, image: SITE.url + "/img/founder.webp", sameAs: [FOUNDER.linkedin] },
-  sameAs: [SITE.social.LinkedIn, SITE.social.Instagram, SITE.social.Facebook],
+  sameAs: [SITE.social.LinkedIn, SITE.social.Instagram, SITE.social.Facebook, SITE.google.url],
   knowsAbout: PROGRAMS.map((p) => p.name),
 };
 const faqPage = (list) => ({ "@type": "FAQPage", mainEntity: list.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
