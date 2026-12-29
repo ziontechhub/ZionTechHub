@@ -9,7 +9,7 @@ import { Blog, Article } from "./pages/Blog";
 import { Enroll, Consulting, PartnerProgram, Workshop, Hackathon, Certificates, CertificatePage } from "./pages/Forms";
 
 const PAGES = { programs: Programs, packages: Packages, "for-you": ForYou, "success-stories": Stories, faq: FaqPage, "about-us": About, "contact-us": Contact, "partner-with-us": PartnerWithUs, enroll: Enroll, "data-consultation": Consulting, "zth-partnership-program": PartnerProgram, "zion-tech-hub-workshop-webinar": Workshop, "zion-tech-hub-hackathon": Hackathon, blog: Blog, certificates: Certificates };
-export const OLD_PATHS = { "/consult": "/data-consultation", "/partnerwithus": "/partner-with-us", "/advanced-data-analytics": "/data-analytics" };
+export const OLD_PATHS = { "/consult": "/data-consultation", "/partnerwithus": "/partner-with-us", "/advanced-data-analytics": "/data-analytics", "/data-science-course": "/data-science-and-ai", "/machine-learning-course": "/ai-ml-engineering", "/data-analystics-training": "/data-analytics", "/cloud-computing-course": "/programs", "/web-development-training": "/programs", "/ai-automation": "/ai-ml-engineering", "/courses": "/programs", "/certificate": "/certificates", "/partnership-program": "/zth-partnership-program", "/zion-tech-hub-weekend-webinar": "/zion-tech-hub-workshop-webinar" };
 
 export const publicRoutes = (
   <Route path="/" element={<Layout />}>

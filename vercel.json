@@ -4,7 +4,17 @@
   "redirects": [
     { "source": "/consult", "destination": "/data-consultation", "permanent": true },
     { "source": "/partnerwithus", "destination": "/partner-with-us", "permanent": true },
-    { "source": "/advanced-data-analytics", "destination": "/data-analytics", "permanent": true }
+    { "source": "/advanced-data-analytics", "destination": "/data-analytics", "permanent": true },
+    { "source": "/data-science-course", "destination": "/data-science-and-ai", "permanent": true },
+    { "source": "/machine-learning-course", "destination": "/ai-ml-engineering", "permanent": true },
+    { "source": "/data-analystics-training", "destination": "/data-analytics", "permanent": true },
+    { "source": "/cloud-computing-course", "destination": "/programs", "permanent": true },
+    { "source": "/web-development-training", "destination": "/programs", "permanent": true },
+    { "source": "/ai-automation", "destination": "/ai-ml-engineering", "permanent": true },
+    { "source": "/courses", "destination": "/programs", "permanent": true },
+    { "source": "/certificate", "destination": "/certificates", "permanent": true },
+    { "source": "/partnership-program", "destination": "/zth-partnership-program", "permanent": true },
+    { "source": "/zion-tech-hub-weekend-webinar", "destination": "/zion-tech-hub-workshop-webinar", "permanent": true }
   ],
   "rewrites": [
     { "source": "/dashboard/:path*", "destination": "/staff" },
