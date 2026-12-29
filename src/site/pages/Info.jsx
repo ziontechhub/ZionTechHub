@@ -83,9 +83,8 @@ export const About = () => (
         <h2>Our mission</h2><ul className="ticks"><li>Equip people across Africa with practical, current technology skills, and make room for everyone who wants to learn.</li><li>Help businesses of every size grow with decisions based on data.</li><li>Connect trained people with opportunities at home and abroad.</li></ul>
         <h2>Our vision</h2><p>An Africa transformed by technology and recognised around the world as a centre of creativity and progress.</p></div></div></section>
     <section className="section tint" id="company-facts"><div className="wrap"><div className="head"><h2>Company facts</h2></div>
-      <dl className="contact five">
+      <dl className="cofacts">
         <div><dt>Registered company</dt><dd>{COMPANY.legalName}, {COMPANY.rc}. Registered in Nigeria on {COMPANY.registered}.</dd></div>
-        <div><dt>Started in {COMPANY.started}</dt><dd>Founded by {FOUNDER.name} and based in Port Harcourt, Rivers State.</dd></div>
         <div><dt>{SITE.google.rating} stars on Google</dt><dd><a href={SITE.google.url}>Read what students say</a></dd></div>
         <div><dt>100% refund</dt><dd>{COMPANY.refund}</dd></div>
         <div><dt>Certificates you can check</dt><dd>Every certificate has its own ID. <a href="/certificates">Verify a certificate</a></dd></div>

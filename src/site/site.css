@@ -240,8 +240,11 @@ h3 + .ticks { margin-top: 1rem; }
 
 .faqlinks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; padding-bottom: 1.5rem; margin-top: -0.6rem; }
 .faqlinks a { font-weight: 600; }
-.five dd { color: var(--soft); }
-.five dd a { font-size: 1em; }
+.cofacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--gap); }
+.cofacts > div { background: #fff; border-radius: 16px; padding: 1.7rem; }
+.cofacts dt { font-weight: 650; font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+.cofacts dd { color: var(--soft); }
+.cofacts a { font-weight: 600; }
 .newshead { margin: 2.6rem 0 1rem; font-size: 1.5rem; }
 .news { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gap); }
 .news li { padding-top: 1rem; border-top: 2px solid var(--blue); }

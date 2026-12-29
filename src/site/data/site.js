@@ -25,7 +25,7 @@ export const COMPANY = {
   rc: "RC\u00a07669041",
   registered: "9 July 2024",
   started: "2023",
-  refund: "If you're not satisfied with the program after your first two weeks, we refund 100% of your fee.",
+  refund: "Try the program for two weeks. If you're not satisfied, tell us by the end of week two and we'll refund 100% of your fee.",
 };
 export const NEWS = [
   ["The Guardian Nigeria", "Our national data analytics hackathon", SITE.press],
