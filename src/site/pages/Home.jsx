@@ -50,7 +50,7 @@ export default function Home() {
       <section className="section intro"><div className="wrap split">
         <h2>What is Zion Tech Hub?</h2>
         <div><p className="big">Zion Tech Hub is a technology training company and data consultancy based in Port Harcourt, Nigeria. We teach data analytics, data engineering, data science, AI and cybersecurity in live 3-month bootcamps, and we build our analytics programs around specific industries.</p>
-          <p>We have trained 321 data analysts and data scientists, with students in 12 countries. Our national hackathon has been <a href={SITE.press}>covered by The Guardian Nigeria</a>.</p></div>
+          <p>We have trained more than 2,000 data professionals from over 31 countries. Our national hackathon has been <a href={SITE.press}>covered by The Guardian Nigeria</a>.</p></div>
       </div></section>
 
       <section className="section tint" id="programs"><div className="wrap">

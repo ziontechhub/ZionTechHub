@@ -80,7 +80,7 @@ export const About = () => (
     <PageHead crumbs={[["About us", "/about-us"]]} title="We train African talent for work that travels" lead="Zion Tech Hub is a technology training company and data consultancy based in Port Harcourt, Nigeria." />
     <section className="section why"><div className="wrap"><Img name="class-room" w={810} h={1080} sizes="(max-width: 900px) 100vw, 420px" alt="Students working on laptops during a Zion Tech Hub class" />
       <div className="prose"><h2>What we do</h2><p>We run live training and mentorship in data analytics, data engineering, data science, AI and cybersecurity. We also train company teams and advise organisations on how to use their data.</p>
-        <p>We have trained 321 data analysts and data scientists, with students in 12 countries.</p>
+        <p>We have trained more than 2,000 data professionals from over 31 countries.</p>
         <h2>Our mission</h2><ul className="ticks"><li>Equip people across Africa with practical, current technology skills, and make room for everyone who wants to learn.</li><li>Help businesses of every size grow with decisions based on data.</li><li>Connect trained people with opportunities at home and abroad.</li></ul>
         <h2>Our vision</h2><p>An Africa transformed by technology and recognised around the world as a centre of creativity and progress.</p></div></div></section>
     <section className="section tint"><div className="wrap"><div className="head"><h2>Meet the team</h2></div>
@@ -97,7 +97,7 @@ export const Contact = () => (
       <div><dt>Phone</dt><dd><a href={"tel:" + SITE.phone.replace(/ /g, "")}>{SITE.phone}</a><p>Call during working hours.</p></dd></div>
       <div><dt>Email</dt><dd><a href={"mailto:" + SITE.email}>{SITE.email}</a><p>For general enquiries, partnerships and certificates.</p></dd></div>
       <div><dt>Company training</dt><dd><a href={"mailto:" + SITE.salesEmail}>{SITE.salesEmail}</a><p>For team training and consulting projects.</p></dd></div>
-      <div><dt>Location</dt><dd>Port Harcourt, Rivers State, Nigeria<p>In-person training is also available in Anambra State. Contact us before you visit.</p></dd></div>
+      <div><dt>Location</dt><dd>Port Harcourt, Rivers State, Nigeria<p>All our training is live and online, so you can join from anywhere.</p></dd></div>
       <div><dt>Community</dt><dd><a href={SITE.community}>Join our WhatsApp community</a><p>Meet learners and working data professionals.</p></dd></div>
     </dl></div></section>
     <Faq items={GENERAL_FAQS.slice(1, 6)} />
@@ -110,7 +110,7 @@ export const PartnerWithUs = () => (
       <p className="actions"><a className="btn btn-sun" href={`mailto:${SITE.email}?subject=Partnership%20with%20Zion%20Tech%20Hub`}>Email us about a partnership</a></p></PageHead>
     <section className="section"><div className="wrap cols3">
       <div><h2>Companies</h2><p>Upskill your staff in data analysis, dashboards, AI or security awareness, with examples drawn from your own operations.</p></div>
-      <div><h2>Schools and NGOs</h2><p>Give students and communities practical technology training, delivered online or in person in Port Harcourt and Anambra.</p></div>
+      <div><h2>Schools and NGOs</h2><p>Give students and communities practical technology training, delivered live online.</p></div>
       <div><h2>Sponsors and employers</h2><p>Support a hackathon, fund places for learners, or meet people who have finished our programs.</p></div>
     </div></section>
     <Cta title="Want to refer learners instead?" text="Our partnership program pays 10% cash back on each successful enrollment." to="/zth-partnership-program" label="See the partnership program" />

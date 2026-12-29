@@ -82,7 +82,7 @@ await fs.writeFile("dist/llms.txt", `# Zion Tech Hub
 
 > Zion Tech Hub is a technology training company and data consultancy based in Port Harcourt, Nigeria. It runs live 3-month programs in data analytics, data engineering, data science, AI and cybersecurity, with analytics programs built around specific industries.
 
-Classes are live and online. In-person training is available in Port Harcourt and Anambra State. Every program is offered in three packages at the same price.
+All classes are live and 100% online. Zion Tech Hub has trained more than 2,000 data professionals from over 31 countries. Every program is offered in three packages at the same price.
 
 ## Packages
 ${PACKAGES.map((k) => `- ${k.name}: $${k.usd} (${fmtNgn(k.ngn)}). ${k.line} Includes: ${k.includes.join("; ")}.`).join("\n")}

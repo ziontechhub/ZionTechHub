@@ -15,7 +15,7 @@ export default function Program({ slug }) {
     <>
       <PageHead crumbs={[["Programs", "/programs"], [p.name, "/" + slug]]} title={p.h1} lead={p.short + " A live 3-month program from Zion Tech Hub."}
         aside={<><Mark name={p.mark} /><dl className="facts">
-          <div><dt>Length</dt><dd>3 months</dd></div><div><dt>Format</dt><dd>Live online, with in-person options in Port Harcourt and Anambra</dd></div>
+          <div><dt>Length</dt><dd>3 months</dd></div><div><dt>Format</dt><dd>Live, 100% online</dd></div>
           <div><dt>Level</dt><dd>{["data-engineering", "ai-ml-engineering"].includes(slug) ? "Beginner with some computer confidence" : "Beginner"}</dd></div><div><dt>Price</dt><dd>From $110 (₦159,000)</dd></div></dl></>}>
         <p className="actions"><Link className="btn btn-sun" to={`/enroll?program=${slug}`}>Enroll in this program</Link><a className="quiet" href={waLink(`Hi, I'd like to ask about the ${p.name} program.`)}>Ask a question on WhatsApp</a></p>
       </PageHead>
