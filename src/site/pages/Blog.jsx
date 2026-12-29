@@ -25,7 +25,7 @@ export function Blog() {
   const own = new Set(ARTICLES.map((a) => a.slug));
   return (
     <>
-      <PageHead crumbs={[["Guides", "/blog"]]} title="Guides to data, AI and cybersecurity careers" lead="Practical advice you can use, whether or not you join a program." />
+      <PageHead crumbs={[["Guides", "/blog"]]} title="Guides to data, AI and cybersecurity careers" hl="Guides" lead="Practical advice you can use, whether or not you join a program." />
       <section className="section"><div className="wrap"><ul className="articles list">
         {ARTICLES.map((a) => <li key={a.slug}><Link to={"/blog/" + a.slug}><h2>{a.title}</h2><p>{a.desc}</p><span className="cat">{a.category}</span></Link></li>)}
         {posts.filter((p) => !own.has(p.slug)).map((p) => <li key={p.slug}><Link to={"/blog/" + p.slug}><h2>{p.title}</h2><p>{p.metadescription}</p><span className="cat">{p.category}{p.date && ", " + fmt(p.date)}</span></Link></li>)}

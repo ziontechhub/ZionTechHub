@@ -5,37 +5,36 @@ import { PROGRAMS } from "../data/programs";
 import { PACKAGE_FAQS, packageById, fmtNgn } from "../data/packages";
 import { TESTIMONIALS } from "../data/testimonials";
 import { GENERAL_FAQS, FAQ_GROUPS } from "../data/faqs";
-import { PageHead, ProgramLedger, PackageCards, CompareTable, Faq, Quote, Cta, Img } from "../ui";
+import { PageHead, ProgramCards, PackageCards, CompareTable, Faq, Quote, Cta, Img, Tone } from "../ui";
 
 export const Programs = () => (
   <>
-    <PageHead crumbs={[["Programs", "/programs"]]} title="Live programs in data, AI and cybersecurity" lead="Nine programs, each 3 months long. Pick the industry you know, or start from the beginning." />
-    <section className="section"><div className="wrap"><ProgramLedger heading="h2" /></div></section>
-    <section className="section tint"><div className="wrap split"><h2>How do I choose?</h2><div className="prose">
-      <p><b>You already work in a field.</b> Choose the program for that field: <Link to="/healthcare-data-analytics">healthcare</Link>, <Link to="/financial-data-analytics">finance</Link>, <Link to="/sales-marketing-data-analytics">sales and marketing</Link> or <Link to="/supply-chain-analytics">supply chain</Link>. Your experience becomes an advantage.</p>
-      <p><b>You are starting fresh.</b> Take <Link to="/data-analytics">Data Analytics</Link>. Its skills are useful in any office, and you can specialise later.</p>
-      <p><b>You like building or protecting systems.</b> Look at <Link to="/data-engineering">Data Engineering</Link> or <Link to="/cybersecurity">Cybersecurity</Link>.</p>
-      <p><b>You are comfortable with code or maths.</b> Consider <Link to="/data-science-and-ai">Data Science and AI</Link> or <Link to="/ai-ml-engineering">AI and Machine Learning Engineering</Link>.</p>
-      <p>Still unsure? Read <Link to="/blog/data-analyst-vs-data-engineer-vs-data-scientist">how the roles differ</Link>, or <a href={waLink("Hi, I need help choosing a program.")}>ask us on WhatsApp</a>.</p>
-    </div></div></section>
-    <Cta title="Found your program?" text="Registration takes about two minutes." />
+    <PageHead crumbs={[["Programs", "/programs"]]} title="Live programs in data, AI and cybersecurity" hl="data, AI and cybersecurity" lead="Nine programs. 3 months each. 100% online." />
+    <section className="section"><div className="wrap"><ProgramCards heading="h2" tools /></div></section>
+    <section className="section tint"><div className="wrap"><h2 className="solo"><Tone hl="Not sure">Not sure which to choose?</Tone></h2><ul className="tiles four">
+      <li className="t-green"><h3>You have a career already</h3><p>Pick your field: <Link to="/healthcare-data-analytics">healthcare</Link>, <Link to="/financial-data-analytics">finance</Link>, <Link to="/sales-marketing-data-analytics">sales</Link> or <Link to="/supply-chain-analytics">supply chain</Link>.</p></li>
+      <li className="t-blue"><h3>You’re starting fresh</h3><p>Take <Link to="/data-analytics">Data Analytics</Link>. It’s useful in any office.</p></li>
+      <li className="t-amber"><h3>You like systems</h3><p>Look at <Link to="/data-engineering">Data Engineering</Link> or <Link to="/cybersecurity">Cybersecurity</Link>.</p></li>
+      <li><h3>You enjoy code or maths</h3><p>Try <Link to="/data-science-and-ai">Data Science and AI</Link> or <Link to="/ai-ml-engineering">AI Engineering</Link>.</p></li>
+    </ul><p className="after"><a href={waLink("Hi, I need help choosing a program.")}>Ask an advisor on WhatsApp</a></p></div></section>
+    <Cta title="Join our next cohort" />
   </>
 );
 
 export const Packages = () => (
   <>
-    <PageHead crumbs={[["Packages", "/packages"]]} title="Packages and prices" lead="Choose how much support you want. The price is the same for all nine programs." />
+    <PageHead crumbs={[["Packages", "/packages"]]} title="Choose your package" hl="your package" lead="One price for every program. Pay in dollars or naira." />
     <section className="section"><div className="wrap"><PackageCards heading="h2" /></div></section>
-    <section className="section tint"><div className="wrap"><div className="head"><h2>Compare side by side</h2></div><CompareTable /></div></section>
-    <section className="section"><div className="wrap split"><h2>What the Global Talent Package adds</h2><div className="prose">
-      <p className="big">The bootcamp teaches you the skill. The Global Talent Package helps you prove it.</p>
-      <h3>Projects chosen for you</h3><p>We look at your industry and interests, then shape projects around problems employers in that field will recognise.</p>
-      <h3>A portfolio that communicates</h3><p>Each project explains the question, your decisions and the result, so a recruiter can follow your thinking without a technical background.</p>
-      <h3>A CV for global roles</h3><p>We rewrite your CV around evidence and the conventions employers abroad expect.</p>
-      <h3>A LinkedIn profile that gets read</h3><p>We rebuild your headline, summary and featured work so that your profile and your CV tell the same story.</p>
-    </div></div></section>
+    <section className="section tint"><div className="wrap"><h2 className="solo"><Tone hl="Global Talent">What Global Talent adds</Tone></h2><ul className="tiles adds">
+      <li className="t-night"><h3>Job placement support</h3><p>We support your job search, not just your studies.</p></li>
+      <li className="t-green"><h3>Projects chosen for you</h3><p>Real problems from the industry you want to work in.</p></li>
+      <li className="t-blue"><h3>A portfolio that stands out</h3><p>Each project shows the question, your decisions and the result.</p></li>
+      <li className="t-amber"><h3>A CV for global jobs</h3><p>Rewritten the way employers abroad expect.</p></li>
+      <li><h3>LinkedIn that gets noticed</h3><p>A new headline, summary and featured work.</p></li>
+    </ul></div></section>
+    <section className="section"><div className="wrap"><h2 className="solo"><Tone hl="side by side">Compare side by side</Tone></h2><CompareTable /></div></section>
     <Faq items={PACKAGE_FAQS} title="Questions about packages" />
-    <Cta title="Ready to choose?" text="Pick a package on the form. You can change your mind when we confirm your place." />
+    <Cta title="Join our next cohort" />
   </>
 );
 
@@ -43,8 +42,8 @@ export const ForYou = () => {
   const k = packageById("foryou");
   return (
     <>
-      <PageHead crumbs={[["Packages", "/packages"], ["For You", "/for-you"]]} title="One-to-one training, planned around your week" lead={`For You is private training in any Zion Tech Hub program. It costs $${k.usd} (${fmtNgn(k.ngn)}).`}>
-        <p className="actions"><Link className="btn btn-sun" to="/enroll?package=foryou">Enroll in For You</Link><a className="quiet" href={waLink("Hi, I'm interested in the For You one-to-one package.")}>Discuss your schedule</a></p>
+      <PageHead crumbs={[["Packages", "/packages"], ["For You", "/for-you"]]} title="One-to-one training, planned around your week" hl="planned around your week" lead={`For You is private training in any Zion Tech Hub program. It costs $${k.usd} (${fmtNgn(k.ngn)}).`}>
+        <p className="actions"><Link className="btn" to="/enroll?package=foryou">Enroll in For You</Link><a className="quiet" href={waLink("Hi, I'm interested in the For You one-to-one package.")}>Discuss your schedule</a></p>
       </PageHead>
       <section className="section"><div className="wrap split"><h2>Who it's for</h2><div className="prose"><p className="big">Some weeks don't have a free Tuesday evening. For You exists for people whose time isn't their own.</p>
         <ul className="ticks"><li>Nurses, doctors and engineers whose shifts change every week</li><li>Business owners who work until the shop closes</li><li>Parents who study after bedtime</li><li>Professionals in another time zone</li><li>People who want to move faster, or slower, than a class</li></ul></div></div></section>
@@ -61,15 +60,15 @@ export const ForYou = () => {
 
 export const Stories = () => (
   <>
-    <PageHead crumbs={[["Student stories", "/success-stories"]]} title="Student stories" lead="What people in our programs say, in their own words." />
+    <PageHead crumbs={[["Student stories", "/success-stories"]]} title="Student stories" hl="stories" lead="What people in our programs say, in their own words." />
     <section className="section"><div className="wrap"><div className="quotes wall">{TESTIMONIALS.map((t) => <Quote key={t.name} t={t} />)}</div></div></section>
-    <Cta title="Start your own story" text="Choose a program built around what you already know." to="/programs" label="See the programs" />
+    <Cta title="Start your own story" text="" to="/programs" label="See the programs" />
   </>
 );
 
 export const FaqPage = () => (
   <>
-    <PageHead crumbs={[["FAQ", "/faq"]]} title="Frequently asked questions" lead="Can't find your answer? Message us and a person will reply." />
+    <PageHead crumbs={[["FAQ", "/faq"]]} title="Frequently asked questions" hl="questions" lead="Can't find your answer? Message us and a person will reply." />
     {FAQ_GROUPS.map(([t, items]) => <Faq key={t} title={t} items={items} />)}
     <Cta title="Ask us directly" text={`We're available ${SITE.hours}.`} to="/contact-us" label="Contact us" />
   </>
@@ -77,8 +76,8 @@ export const FaqPage = () => (
 
 export const About = () => (
   <>
-    <PageHead crumbs={[["About us", "/about-us"]]} title="We train African talent for work that travels" lead="Zion Tech Hub is a technology training company and data consultancy based in Port Harcourt, Nigeria." />
-    <section className="section why"><div className="wrap"><Img name="class-room" w={810} h={1080} sizes="(max-width: 900px) 100vw, 420px" alt="Students working on laptops during a Zion Tech Hub class" />
+    <PageHead crumbs={[["About us", "/about-us"]]} title="Training data professionals for global careers" hl="global careers" lead="Zion Tech Hub is a technology training company and data consultancy based in Port Harcourt, Nigeria." />
+    <section className="section why"><div className="wrap"><figure><Img name="founder" w={900} h={1125} sizes="(max-width: 900px) 100vw, 440px" alt="Ndoma Godsent, Chief Executive Officer of Zion Tech Hub" /><figcaption><b>Ndoma Godsent</b>Chief Executive Officer</figcaption></figure>
       <div className="prose"><h2>What we do</h2><p>We run live training and mentorship in data analytics, data engineering, data science, AI and cybersecurity. We also train company teams and advise organisations on how to use their data.</p>
         <p>We have trained more than 2,000 data professionals from over 31 countries.</p>
         <h2>Our mission</h2><ul className="ticks"><li>Equip people across Africa with practical, current technology skills, and make room for everyone who wants to learn.</li><li>Help businesses of every size grow with decisions based on data.</li><li>Connect trained people with opportunities at home and abroad.</li></ul>
@@ -91,7 +90,7 @@ export const About = () => (
 
 export const Contact = () => (
   <>
-    <PageHead crumbs={[["Contact us", "/contact-us"]]} title="Contact us" lead={`We're available ${SITE.hours}.`} />
+    <PageHead crumbs={[["Contact us", "/contact-us"]]} title="Contact us" hl="us" lead={`We're available ${SITE.hours}.`} />
     <section className="section"><div className="wrap"><dl className="contact">
       <div><dt>WhatsApp</dt><dd><a href={waLink("Hi, I have a question about Zion Tech Hub.")}>{SITE.whatsapp}</a><p>Best for questions about programs, prices and start dates.</p></dd></div>
       <div><dt>Phone</dt><dd><a href={"tel:" + SITE.phone.replace(/ /g, "")}>{SITE.phone}</a><p>Call during working hours.</p></dd></div>
@@ -106,12 +105,12 @@ export const Contact = () => (
 
 export const PartnerWithUs = () => (
   <>
-    <PageHead crumbs={[["Partner with us", "/partner-with-us"]]} title="Partner with Zion Tech Hub" lead="Train your team, sponsor learners or build a program with us.">
-      <p className="actions"><a className="btn btn-sun" href={`mailto:${SITE.email}?subject=Partnership%20with%20Zion%20Tech%20Hub`}>Email us about a partnership</a></p></PageHead>
-    <section className="section"><div className="wrap cols3">
-      <div><h2>Companies</h2><p>Upskill your staff in data analysis, dashboards, AI or security awareness, with examples drawn from your own operations.</p></div>
-      <div><h2>Schools and NGOs</h2><p>Give students and communities practical technology training, delivered live online.</p></div>
-      <div><h2>Sponsors and employers</h2><p>Support a hackathon, fund places for learners, or meet people who have finished our programs.</p></div>
+    <PageHead crumbs={[["Partner with us", "/partner-with-us"]]} title="Partner with Zion Tech Hub" hl="Zion Tech Hub" lead="Train your team, sponsor learners or build a program with us.">
+      <p className="actions"><a className="btn" href={`mailto:${SITE.email}?subject=Partnership%20with%20Zion%20Tech%20Hub`}>Email us about a partnership</a></p></PageHead>
+    <section className="section"><div className="wrap tiles three">
+      <div className="t-blue"><h2>Companies</h2><p>Upskill your staff in data analysis, dashboards, AI or security awareness, with examples drawn from your own operations.</p></div>
+      <div className="t-green"><h2>Schools and NGOs</h2><p>Give students and communities practical technology training, delivered live online.</p></div>
+      <div className="t-amber"><h2>Sponsors and employers</h2><p>Support a hackathon, fund places for learners, or meet people who have finished our programs.</p></div>
     </div></section>
     <Cta title="Want to refer learners instead?" text="Our partnership program pays 10% cash back on each successful enrollment." to="/zth-partnership-program" label="See the partnership program" />
   </>
@@ -119,6 +118,6 @@ export const PartnerWithUs = () => (
 
 export const NotFound = () => (
   <PageHead crumbs={[["Page not found", ""]]} title="We can't find that page" lead="It may have moved when we rebuilt the site.">
-    <p className="actions"><Link className="btn btn-sun" to="/programs">See all programs</Link><Link className="quiet" to="/">Go to the home page</Link></p>
+    <p className="actions"><Link className="btn" to="/programs">See all programs</Link><Link className="quiet" to="/">Go to the home page</Link></p>
   </PageHead>
 );

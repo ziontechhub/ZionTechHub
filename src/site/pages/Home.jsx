@@ -1,102 +1,77 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { programBySlug } from "../data/programs";
-import { packageById, fmtNgn } from "../data/packages";
-import { TESTIMONIALS } from "../data/testimonials";
-import { ARTICLES } from "../data/articles";
 import { GENERAL_FAQS } from "../data/faqs";
-import { SITE } from "../data/site";
-import { Img, ProgramLedger, PackageCards, Quote, Faq, Cta } from "../ui";
-import Mark from "../marks";
+import { STUDENTS, student } from "../data/students";
+import { waLink } from "../data/site";
+import { ProgramCards, PackageCards, Faq, Cta, Tone, Face, Flag, ClassWindow } from "../ui";
 
-const BACKGROUNDS = [
-  ["healthcare", "healthcare-data-analytics"], ["banking or finance", "financial-data-analytics"], ["sales or marketing", "sales-marketing-data-analytics"],
-  ["logistics or operations", "supply-chain-analytics"], ["IT support or networks", "cybersecurity"], ["software", "ai-ml-engineering"],
-  ["data already", "data-engineering"], ["research or maths", "data-science-and-ai"], ["something else, or nothing yet", "data-analytics"],
-];
-const NEEDS = [["learn the skill with a class", "basic"], ["be ready to apply for jobs", "global"], ["learn around a busy schedule", "foryou"]];
-
-function Finder() {
-  const [bg, setBg] = useState(0), [need, setNeed] = useState(1);
-  const p = programBySlug(BACKGROUNDS[bg][1]), k = packageById(NEEDS[need][1]);
+const Bars = () => (
+  <svg viewBox="0 0 310 180" role="img" aria-label="Bar chart of practice sales data rising over six months">
+    <path d="M12 170h290" stroke="#c9d1de" strokeWidth="2" />
+    {[[52, "#a9c3ff"], [70, "#a9c3ff"], [64, "#a9c3ff"], [92, "#6e99fb"], [108, "#6e99fb"], [138, "#034fe3"]].map(([v, c], i) => <rect key={i} x={24 + i * 46} y={170 - v} width="28" height={v} rx="4" fill={c} />)}
+  </svg>
+);
+const Note = ({ id }) => {
+  const s = student(id);
   return (
-    <form className="finder" onSubmit={(e) => e.preventDefault()} aria-label="Find your program">
-      <p className="finder-line">
-        <label htmlFor="bg">I work in</label>{" "}
-        <select id="bg" value={bg} onChange={(e) => setBg(+e.target.value)}>{BACKGROUNDS.map(([n], i) => <option key={n} value={i}>{n}</option>)}</select>{" "}
-        <label htmlFor="need">and I want to</label>{" "}
-        <select id="need" value={need} onChange={(e) => setNeed(+e.target.value)}>{NEEDS.map(([n], i) => <option key={n} value={i}>{n}</option>)}</select>
-      </p>
-      <div className="finder-out" aria-live="polite">
-        <Mark name={p.mark} />
-        <p><b>{p.name}</b><span>{k.name}, ${k.usd} ({fmtNgn(k.ngn)})</span></p>
-        <Link className="btn" to={"/" + p.slug}>See the program</Link>
-      </div>
-    </form>
+    <figure className={"note note-" + id}>
+      <figcaption><span className="faceflag"><Face id={id} name="" size={52} /><Flag code={s.flag} /></span><span><b>{s.name}</b>{s.country}</span></figcaption>
+      <blockquote>“{s.quote}”</blockquote>
+    </figure>
   );
-}
+};
 export default function Home() {
   return (
     <>
       <section className="hero"><div className="wrap">
         <div className="hero-copy">
-          <h1>Learn data, AI and cybersecurity for the industry you know</h1>
-          <p className="lead">Live 3-month programs from Port Harcourt to wherever you are. You practise on problems from your own field, so your experience counts from the first class.</p>
-          <Finder />
+          <p className="pill">100% online, live classes</p>
+          <h1>Train here, <br />work <span className="tone">globally</span></h1>
+          <p className="lead">Live training in data, AI and cybersecurity for global tech careers.</p>
+          <p className="actions"><Link className="btn" to="/enroll">Enroll now</Link><a className="btn btn-line" href={waLink("Hi, I'd like to speak to an advisor about your programs.")}>Talk to an advisor</a></p>
         </div>
-        <div className="hero-photo"><Img name="class-present" eager w={810} h={1080} sizes="(max-width: 900px) 100vw, 480px" alt="A Zion Tech Hub student presents a sales dashboard to the class on a large screen" /></div>
+        <div className="hero-art"><img className="africa" src="/logo.svg" width="600" height="600" alt="" /><Note id="linda" /><Note id="satya" /><Note id="timothy" /></div>
       </div></section>
 
-      <section className="section intro"><div className="wrap split">
-        <h2>What is Zion Tech Hub?</h2>
-        <div><p className="big">Zion Tech Hub is a technology training company and data consultancy based in Port Harcourt, Nigeria. We teach data analytics, data engineering, data science, AI and cybersecurity in live 3-month bootcamps, and we build our analytics programs around specific industries.</p>
-          <p>We have trained more than 2,000 data professionals from over 31 countries. Our national hackathon has been <a href={SITE.press}>covered by The Guardian Nigeria</a>.</p></div>
+      <section className="stats" aria-label="Results"><ul className="wrap">
+        <li className="t-green"><b>2,000+</b>data professionals trained</li>
+        <li className="t-blue"><b>31+</b>countries</li>
+        <li className="t-amber"><b>3 months</b>from first class to job-ready</li>
+      </ul></section>
+
+      <section className="section"><div className="wrap">
+        <div className="head"><h2><Tone hl="Find your country">Find your country in our classroom</Tone></h2><p>Our students join live from 31+ countries.</p></div>
+        <ul className="countries">{STUDENTS.map((s) => <li key={s.id}><span className="faceflag"><Face id={s.id} name={s.name} size={132} /><Flag code={s.flag} size={42} /></span><h3>{s.country}</h3><p>{s.name}<br />{s.role}</p></li>)}</ul>
       </div></section>
 
       <section className="section tint" id="programs"><div className="wrap">
-        <div className="head"><h2>Nine programs, grouped by where they take you</h2><p>Each one runs for 3 months, live, with projects you can show.</p></div>
-        <ProgramLedger />
-      </div></section>
-
-      <section className="section why"><div className="wrap">
-        <Img name="class-teach" w={810} h={1080} sizes="(max-width: 900px) 100vw, 420px" alt="An instructor leads a discussion with students in a Zion Tech Hub classroom" />
-        <div>
-          <h2>Generic courses teach tools. We start with your field.</h2>
-          <p>A nurse can see that a blood pressure reading is wrong. A trader knows why sales jump before Christmas. That knowledge takes years to build, and a general data course rarely uses it.</p>
-          <p>Our industry programs teach the same core skills, such as Excel, SQL and dashboards, on the kind of data you already understand. Each lesson connects to work you recognise, and your portfolio makes sense to the people who might hire you.</p>
-          <Quote t={TESTIMONIALS[0]} />
-        </div>
-      </div></section>
-
-      <section className="section" id="packages"><div className="wrap">
-        <div className="head"><h2>Three ways to join</h2><p>The price is the same for every program. Pay in dollars or naira.</p></div>
-        <PackageCards />
-        <p className="after"><Link to="/packages">Compare the packages side by side</Link></p>
-      </div></section>
-
-      <section className="section tint"><div className="wrap split">
-        <h2>How joining works</h2>
-        <ol className="steps">
-          <li><h3>Choose a program and package</h3><p>Not sure which? Message us on WhatsApp and tell us what you do now.</p></li>
-          <li><h3>Register online</h3><p>The form takes about two minutes. It opens a WhatsApp chat with our team when you finish.</p></li>
-          <li><h3>Confirm your place</h3><p>We agree your payment, start date and class times with you directly.</p></li>
-          <li><h3>Learn, practise and present</h3><p>Join live classes, complete assignments each week and finish with a project.</p></li>
-        </ol>
+        <div className="head"><h2><Tone hl="Nine programs">Nine programs for in-demand careers</Tone></h2><p>Each one runs live for 3 months.</p></div>
+        <ProgramCards />
       </div></section>
 
       <section className="section"><div className="wrap">
-        <div className="head"><h2>In their own words</h2><p><Link to="/success-stories">Read all student stories</Link></p></div>
-        <div className="quotes">{[1, 3, 5].map((i) => <Quote key={i} t={TESTIMONIALS[i]} />)}</div>
+        <div className="head"><h2><Tone hl="How we get you">How we get you job-ready</Tone></h2></div>
+        <div className="bento">
+          <article className="b-class"><h3>Live online classes</h3><p>Join from anywhere. Rewatch when you need to.</p><ClassWindow title="Monthly sales" note="Practice data" board={<Bars />} /></article>
+          <article className="b-side t-blue"><div><span className="tag">Global Talent</span><h3>LinkedIn that gets noticed</h3><p>We rebuild your profile with you.</p></div>
+            <div className="profile" aria-hidden="true"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="37" fill="#dfe9ff" /><circle cx="37" cy="30" r="12" fill="#034fe3" /><path d="M14 65a24 24 0 0 1 46 0A37 37 0 0 1 14 65z" fill="#034fe3" /></svg><b>Your name here</b><p>Data Analyst, open to global roles</p><ul className="chips"><li>SQL</li><li>Power BI</li><li>Excel</li></ul></div></article>
+          <article className="t-green"><span className="tag">Global Talent</span><h3>Projects from your industry</h3><p>Work you can show an employer.</p><ul className="chips"><li>Hospital wait times</li><li>Fraud alerts</li><li>Sales forecast</li><li>Stock planning</li></ul></article>
+          <article className="t-amber"><span className="tag">Global Talent</span><h3>A CV for global jobs</h3><p>Rewritten around results, not duties.</p><p className="slip"><del>Made monthly reports</del><br /><b>Cut reporting from two days to two hours</b></p></article>
+          <article><h3>Mentors and community</h3><p>Ask questions between classes.</p><p className="faces">{["godsent", "samuel", "aphiwe", "satya"].map((k) => <Face key={k} id={k} name="" size={68} />)}</p></article>
+          <article className="b-job"><div><span className="tag">Global Talent</span><h3>Job placement support</h3><p>We support your job search, not just your studies.</p></div><Link className="btn" to="/enroll?package=global">Enroll in Global Talent</Link></article>
+        </div>
       </div></section>
 
-      <section className="section guides"><div className="wrap">
-        <div className="head"><h2>Read before you decide</h2><p><Link to="/blog">See all guides</Link></p></div>
-        <ul className="articles">{ARTICLES.slice(0, 3).map((a) => <li key={a.slug}><Link to={"/blog/" + a.slug}><h3>{a.title}</h3><p>{a.desc}</p></Link></li>)}</ul>
+      <section className="section tint" id="packages"><div className="wrap">
+        <div className="head"><h2><Tone hl="your package">Choose your package</Tone></h2><p><Link to="/packages">Compare the packages</Link></p></div>
+        <PackageCards />
       </div></section>
+
+      <section className="section"><figure className="wrap bigquote"><blockquote>“I was able to <span className="tone">secure a job shortly after</span> completing the course.”</blockquote>
+        <figcaption><Flag code="gb" country="United Kingdom" size={36} /><span><b>Tunde Ogunsakin</b>, Birmingham, England</span></figcaption></figure></section>
 
       <Faq items={GENERAL_FAQS.slice(0, 6)} />
-      <Cta title="Bring what you know. We'll teach you the rest." text="Register for the next cohort, or ask us which program fits your work." >
-        <Link className="quiet" to="/contact-us">Talk to us first</Link></Cta>
+      <Cta title="Join our next cohort" />
     </>
   );
 }

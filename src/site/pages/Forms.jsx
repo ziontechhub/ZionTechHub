@@ -60,12 +60,12 @@ export function Enroll() {
   };
   if (state.done) return (
     <PageHead crumbs={[["Enroll", "/enroll"]]} title="You're registered" lead={`Thank you, ${state.name}. We're opening WhatsApp so our team can confirm your place.`}>
-      <p className="actions"><a className="btn btn-sun" href={state.done}>Open WhatsApp now</a></p></PageHead>
+      <p className="actions"><a className="btn" href={state.done}>Open WhatsApp now</a></p></PageHead>
   );
   const pk = packageById(f.pack);
   return (
     <>
-      <PageHead crumbs={[["Enroll", "/enroll"]]} title="Enroll in a program" lead="Register here, then confirm your start date and payment with our team on WhatsApp. You don't pay on this page." />
+      <PageHead crumbs={[["Enroll", "/enroll"]]} title="Enroll in a program" hl="Enroll" lead="Register here, then confirm your start date and payment with our team on WhatsApp. You don't pay on this page." />
       <section className="section"><div className="wrap formgrid">
         <form className="form" onSubmit={submit}>
           <Field as="select" label="Program" name="program" value={f.program} onChange={set("program")} required><option value="" disabled>Choose a program</option>{PROGRAMS.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}</Field>
@@ -111,8 +111,8 @@ export function Consulting() {
   };
   return (
     <>
-      <PageHead crumbs={[["Data consulting", "/data-consultation"]]} title="Data consulting for organisations" lead="We help teams in Nigeria and beyond turn scattered records into decisions they can defend.">
-        <p className="actions"><a className="btn btn-sun" href="#book">Book a consultation</a></p></PageHead>
+      <PageHead crumbs={[["Data consulting", "/data-consultation"]]} title="Data consulting for organisations" hl="Data consulting" lead="We help teams in Nigeria and beyond turn scattered records into decisions they can defend.">
+        <p className="actions"><a className="btn" href="#book">Book a consultation</a></p></PageHead>
       <section className="section"><div className="wrap"><div className="head"><h2>What we can help with</h2></div><dl className="services">{SERVICES.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div></section>
       <section className="section tint"><div className="wrap split"><h2>How a project runs</h2><ol className="steps">
         <li><h3>Listen</h3><p>We learn how your organisation works and which decisions are hard today.</p></li><li><h3>Assess</h3><p>We review your data, tools and skills, and tell you what is realistic.</p></li>
@@ -141,7 +141,7 @@ export function PartnerProgram() {
   };
   return (
     <>
-      <PageHead crumbs={[["Partnership program", "/zth-partnership-program"]]} title="Refer a learner and earn 10%" lead="Alumni and professionals in our network earn 10% cash back on each successful enrollment. The person you refer gets 10% off their course fee." />
+      <PageHead crumbs={[["Partnership program", "/zth-partnership-program"]]} title="Refer a learner and earn 10%" hl="earn 10%" lead="Alumni and professionals in our network earn 10% cash back on each successful enrollment. The person you refer gets 10% off their course fee." />
       <section className="section"><div className="wrap split"><h2>How it works</h2><ol className="steps"><li><h3>Apply</h3><p>Complete the form below. You'll see your referral code straight away.</p></li><li><h3>Get approved</h3><p>We review your application and email you.</p></li><li><h3>Share your code</h3><p>Give it to anyone who would benefit from our programs.</p></li><li><h3>Earn on every enrollment</h3><p>There is no limit on how many people you can refer.</p></li></ol></div></section>
       <section className="section tint" id="apply"><div className="wrap split"><h2>Apply to join</h2>
         {s.code ? <div className="prose"><h3>Your application is in</h3><p>Your referral code is <strong className="code">{s.code}</strong>. Save it now. It becomes active once we approve you.</p><p><a className="btn" href="https://chat.whatsapp.com/DnsEcvW3w3NDD13DmQnKmr">Join the partners' WhatsApp group</a></p></div> :
@@ -168,7 +168,7 @@ export function Workshop() {
   };
   return (
     <>
-      <PageHead crumbs={[["Workshops", "/zion-tech-hub-workshop-webinar"]]} title="Workshops and webinars" lead="Short sessions on data and technology with people who do the work." />
+      <PageHead crumbs={[["Workshops", "/zion-tech-hub-workshop-webinar"]]} title="Workshops and webinars" hl="Workshops" lead="Short sessions on data and technology with people who do the work." />
       <section className="section"><div className="wrap formgrid"><div className="prose">
         <h2>{w?.title || "The next session"}</h2><p className="big">{w?.subtitle || "Register and we'll let you know the topic, speaker and time."}</p>
         {w?.event && <p><b>When:</b> {w.event}</p>}
@@ -182,8 +182,8 @@ export function Workshop() {
 
 export const Hackathon = () => (
   <>
-    <PageHead crumbs={[["Hackathon", "/zion-tech-hub-hackathon"]]} title="The Zion Tech Hub hackathon" lead="Small teams, one real-world data problem and cash prizes. We run a new hackathon every quarter.">
-      <p className="actions"><a className="btn btn-sun" href={waLink("Hi, I'd like to register a team for the next hackathon.")}>Register your team on WhatsApp</a></p></PageHead>
+    <PageHead crumbs={[["Hackathon", "/zion-tech-hub-hackathon"]]} title="The Zion Tech Hub hackathon" hl="hackathon" lead="Small teams, one real-world data problem and cash prizes. We run a new hackathon every quarter.">
+      <p className="actions"><a className="btn" href={waLink("Hi, I'd like to register a team for the next hackathon.")}>Register your team on WhatsApp</a></p></PageHead>
     <section className="section"><div className="wrap split"><h2>How it works</h2><ul className="ticks big-ticks"><li>You register as a team, so find a partner you trust.</li><li>We accept 20 teams: 10 in data science and 10 in data analysis.</li><li>Every team works on a real-world data project during the event.</li><li>The strongest teams win cash prizes.</li></ul></div></section>
     <section className="section tint"><div className="wrap split"><h2>Why take part?</h2><div className="prose"><p>You leave with a finished project, new contacts and a story to tell in interviews. Recruiters and industry professionals see your work.</p>
       <p>At one of our national hackathons, business intelligence analyst Emmanuel Fagbenle won the Data Analytics category with a healthcare project. More than 20 teams from across Nigeria took part. <a href={SITE.press}>Read the report in The Guardian Nigeria</a>.</p></div></div></section>
@@ -205,7 +205,7 @@ export function Certificates() {
   };
   return (
     <>
-      <PageHead crumbs={[["Verify a certificate", "/certificates"]]} title="Verify a certificate" lead="Search by the student's name or the certificate ID." />
+      <PageHead crumbs={[["Verify a certificate", "/certificates"]]} title="Verify a certificate" hl="certificate" lead="Search by the student's name or the certificate ID." />
       <section className="section"><div className="wrap narrow"><form className="form inline" onSubmit={submit}><Field label="Name or certificate ID" name="q" value={q} onChange={(e) => setQ(e.target.value)} minLength="3" required /><button className="btn" disabled={s.busy}>{s.busy ? "Searching" : "Search"}</button></form>
         <Notice kind="error">{s.error}</Notice>{s.found && (s.found.length ? <ul className="certs">{s.found.map((c) => <Cert key={c.id} c={c} />)}</ul> : <Notice>No certificate matches that search. Check the spelling, or email {SITE.email}.</Notice>)}
         <h2>What does a certificate show?</h2><p>A Zion Tech Hub certificate confirms that the named person completed the program shown. Each one has its own ID and a page you can share with an employer.</p></div></section>
@@ -217,7 +217,7 @@ export function CertificatePage() {
   const [c, setC] = useState(undefined), [copied, setCopied] = useState(false);
   useEffect(() => { let on = true; loadDb().then(async ({ db, fs }) => { const r = await fs.getDocs(fs.query(fs.collection(db, "certificates"), fs.where("slug", "==", slug))); if (on) setC(r.empty ? null : r.docs[0].data()); }).catch(() => on && setC(null)); return () => { on = false; }; }, [slug]);
   if (c === undefined) return <div className="wrap loading" role="status">Checking the certificate</div>;
-  if (!c) return <PageHead crumbs={[["Verify a certificate", "/certificates"]]} title="Certificate not found" lead="Check the link, or search by name or certificate ID."><p className="actions"><Link className="btn btn-sun" to="/certificates">Search certificates</Link></p></PageHead>;
+  if (!c) return <PageHead crumbs={[["Verify a certificate", "/certificates"]]} title="Certificate not found" lead="Check the link, or search by name or certificate ID."><p className="actions"><Link className="btn" to="/certificates">Search certificates</Link></p></PageHead>;
   return (
     <>
       <PageHead crumbs={[["Verify a certificate", "/certificates"], [c.studentName, ""]]} title={c.studentName} lead="This certificate was issued by Zion Tech Hub." />

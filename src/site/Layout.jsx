@@ -4,7 +4,7 @@ import { SITE } from "./data/site";
 import { PROGRAMS } from "./data/programs";
 import { getMeta } from "./lib/meta";
 
-const NAV = [["Programs", "/programs"], ["Packages", "/packages"], ["Student stories", "/success-stories"], ["Guides", "/blog"], ["About", "/about-us"], ["Contact", "/contact-us"]];
+const NAV = [["Programs", "/programs"], ["Packages", "/packages"], ["Students", "/success-stories"], ["Consulting", "/data-consultation"], ["About", "/about-us"]];
 
 function useHead() {
   const { pathname } = useLocation();
@@ -34,16 +34,17 @@ export default function Layout() {
   return (
     <div className="site">
       <a className="skip" href="#main">Skip to content</a>
+      <p className="bar">Refer a friend and earn 10%. <Link to="/zth-partnership-program">Join the partnership program</Link></p>
       <div className="site-head"><div className="wrap">
         <Logo />
         <nav className="nav" aria-label="Main">{NAV.map(([n, p]) => <NavLink key={p} to={p}>{n}</NavLink>)}</nav>
         <Link className="btn btn-small" to="/enroll">Enroll</Link>
-        <details className="menu" ref={menu}><summary>Menu</summary><nav aria-label="Mobile">{NAV.map(([n, p]) => <NavLink key={p} to={p}>{n}</NavLink>)}<NavLink to="/data-consultation">Data consulting</NavLink><NavLink to="/faq">FAQ</NavLink></nav></details>
+        <details className="menu" ref={menu}><summary>Menu</summary><nav aria-label="Mobile">{NAV.map(([n, p]) => <NavLink key={p} to={p}>{n}</NavLink>)}<NavLink to="/blog">Guides</NavLink><NavLink to="/faq">FAQ</NavLink><NavLink to="/contact-us">Contact</NavLink></nav></details>
       </div></div>
       <main id="main"><Outlet /></main>
       <footer className="site-foot"><div className="wrap">
         <div className="foot-about"><Logo />
-          <p>Technology training and data consulting from Port Harcourt, Nigeria.</p>
+          <p>Live online training and data consulting from Port Harcourt, Nigeria.</p>
           <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={"tel:" + SITE.phone.replace(/ /g, "")}>{SITE.phone}</a></p>
           <p className="social">{Object.entries(SITE.social).map(([n, u]) => <a key={n} href={u} rel="me noopener">{n}</a>)}</p>
         </div>
